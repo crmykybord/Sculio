@@ -1634,6 +1634,7 @@ return {
       k_Sculio_compatible = 'Compatible',
       k_Sculio_incompatible = 'Incompatible',
       k_Sculio_none = 'None',
+      k_Sculio_profane_drain = 'Drain',
       k_Sculio_plus_inverted = '+1 Inverted Tarot',
       k_inverted_tarot_sculio = 'Inverted Tarot',
       Sculio_perishable_suffix = ', Perishable',
