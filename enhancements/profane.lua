@@ -2,7 +2,6 @@ SMODS.Enhancement {
   key = 'profane',
   atlas = 'Sculio_Enhancements',
   pos = { x = 5, y = 0 },
-
   config = { bonus = 0, extra = { drain = 1, gain = 8, distorted_gain = 15 } },
   loc_vars = function(self, info_queue, card)
     local extra = card and card.ability and card.ability.extra or self.config.extra
@@ -16,6 +15,7 @@ SMODS.Enhancement {
       local extra = card.ability.extra or self.config.extra
       local gain = Sculio.distorted() and extra.distorted_gain or extra.gain
       -- Distorted Flow: no drain, just a stronger bonus
+      local victim
       if not Sculio.distorted() then
         -- Profane cards cannot be drained by other Profane cards
         local different = {}
@@ -24,10 +24,9 @@ SMODS.Enhancement {
             different[#different + 1] = c
           end
         end
-        local victim = #different > 0 and pseudorandom_element(different, pseudoseed('sculio_profane_v'))
+        victim = #different > 0 and pseudorandom_element(different, pseudoseed('sculio_profane_v'))
         if victim then
           G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.2, func = function()
-            -- ponytail: scaling drain, never touches base so deck order is stable
             victim.ability.perma_bonus = (victim.ability.perma_bonus or 0) - extra.drain
             victim:juice_up(0.3, 0.4)
             local total = (victim.base.nominal or 0) + (victim.ability.bonus or 0) + (victim.ability.perma_bonus or 0)
@@ -50,10 +49,8 @@ SMODS.Enhancement {
       card.ability.perma_bonus = (card.ability.perma_bonus or 0) + gain
       return {
         chips = gain,
-        chip_message = {
-          message = localize('k_Sculio_profane_drain'),
-          colour = G.C.CHIPS,
-        },
+        chip_message = { message = localize('k_Sculio_profane_drain'), colour = G.C.CHIPS, },
+        message_card = victim,
       }
     end
   end,
