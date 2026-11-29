@@ -1,5 +1,3 @@
--- Eidolon: 1 in N roll to hand the run a Cloning Tag. Vanilla rule from the
--- DOX applies: check G.P_TAGS before building Tag(nil).
 SMODS.Spectral {
   key = 'eidolon',
   atlas = 'Sculio_Consumables',
@@ -14,6 +12,13 @@ SMODS.Spectral {
     return true
   end,
   use = function(self, card, area, copier)
+    G.E_MANAGER:add_event(Event({ func = function()
+      if card.area ~= G.play then G.play:emplace(card) end
+      play_sound('tarot1')
+      card:juice_up(0.3, 0.5)
+      return true
+    end }))
+    delay(0.2)
     if SMODS.pseudorandom_probability(card, 'eidolon', 1, card.ability.extra.odds) then
       G.E_MANAGER:add_event(Event({ func = function()
         local key = 'tag_Sculio_cloning'
