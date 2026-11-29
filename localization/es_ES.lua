@@ -1622,6 +1622,7 @@ return {
       k_Sculio_ecg_discard = '+1 Descarte',
       k_Sculio_kfc_stole = 'Robó $#1#',
       k_Sculio_none = 'Nada',
+      k_Sculio_profane_drain = 'Dranada',
       k_Sculio_plus_inverted = '+1 Tarot Invertido',
       k_inverted_tarot_sculio = 'Tarot Invertido',
       Sculio_perishable_suffix = ' y Perecedera',
