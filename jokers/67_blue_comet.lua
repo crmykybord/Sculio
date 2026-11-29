@@ -27,13 +27,6 @@ SMODS.Joker {
       end
       if not best then return nil end
 
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          card_eval_status_text(eff_card, 'extra', nil, nil, nil,
-            { message = localize('k_upgrade_ex'), colour = G.C.FILTER })
-          return true
-        end
-      }))
       update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
         { handname = localize(best, 'poker_hands'), chips = G.GAME.hands[best].chips,
           mult = G.GAME.hands[best].mult, level = G.GAME.hands[best].level })
