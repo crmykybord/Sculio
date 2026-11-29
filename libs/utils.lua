@@ -806,12 +806,21 @@ end
 -- round_resets (the per-ante budget vanilla copies into current_round at round
 -- start) and the current round on the spot.
 function Sculio.grant_orange_rerolls()
+  if not (G.GAME and G.GAME.round_resets and G.GAME.current_round) then return end
   local count = Sculio.count_seal('Sculio_orange')
   local granted = G.GAME.Sculio_orange_granted or 0
   if count ~= granted then
     SMODS.change_free_rerolls(count - granted)
     G.GAME.Sculio_orange_granted = count
   end
+end
+
+-- Apply Orange Seal rerolls immediately, including when a seal changes mid-shop.
+local set_seal_ref = Card.set_seal
+function Card:set_seal(...)
+  local ret = set_seal_ref(self, ...)
+  Sculio.grant_orange_rerolls()
+  return ret
 end
 
 -- Deck picker: pause + overlay showing the REAL cards of G.deck. Previews are
