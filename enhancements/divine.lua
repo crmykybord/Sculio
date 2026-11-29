@@ -23,16 +23,13 @@ SMODS.Enhancement {
     local target = pool[math.floor(pseudoseed(salt .. '_joker') * #pool) + 1]
     local amount = extra.sell_min
       + math.floor(pseudoseed(salt .. '_amount') * (extra.sell_max - extra.sell_min + 1))
-    G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.4, func = function()
-      if target and not target.gone then
-        target.sell_cost = target.sell_cost + amount
-        target:juice_up(0.3, 0.5)
-        card_eval_status_text(target, 'extra', nil, nil, nil, {
-          message = localize { type = 'variable', key = 'k_Sculio_plus_sell', vars = { amount } },
-          colour = G.C.MONEY,
-        })
-      end
-      return true
-    end }))
+    if target and not target.gone then
+      target.sell_cost = target.sell_cost + amount
+      return {
+        message = localize { type = 'variable', key = 'k_Sculio_plus_sell', vars = { amount } },
+        colour = G.C.MONEY,
+        message_card = target,
+      }
+    end
   end,
 }
