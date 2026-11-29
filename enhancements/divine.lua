@@ -26,10 +26,7 @@ SMODS.Enhancement {
     if target and not target.gone then
       target.sell_cost = target.sell_cost + amount
       return {
-        message = localize { type = 'variable', key = 'k_Sculio_plus_sell', vars = { amount } },
-        colour = G.C.MONEY,
-        message_card = target,
-      }
+        message = localize { type = 'variable', key = 'k_Sculio_plus_sell', vars = { amount } }, colour = G.C.MONEY, message_card = target, }
     end
   end,
 }
