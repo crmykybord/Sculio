@@ -373,7 +373,7 @@ function Sculio.invoke_random_tarot(slot, only_set, x_off, on_done)
   if G.hand then G.hand:unhighlight_all() end
   for i = 1, 15 do
     local salt = 'sculio_immutable' .. tostring(slot or '') .. i .. tostring(G.GAME.round or 0)
-    local key = pool[math.floor(pseudohash(salt) * #pool) + 1]
+    local key = pool[math.floor(pseudoseed(salt) * #pool) + 1]
     local center = key and G.P_CENTERS[key]
     if center then
       local new_card = Card(
@@ -399,7 +399,7 @@ function Sculio.invoke_random_tarot(slot, only_set, x_off, on_done)
       if enough and Sculio.tarot_usable(center, new_card) then
         local name = localize { type = 'name_text', key = center.key, set = center.set }
         card_eval_status_text(new_card, 'extra', nil, nil, nil,
-          { message = name, colour = G.C.SET[center.set] or G.C.SECONDARY_SET[center.set] })
+          { message = name, colour = G.C.SECONDARY_SET[center.set] or G.C.SET[center.set] })
         G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.2, func = function()
           new_card:start_materialize()
           local ok, err = pcall(function() new_card:use_consumeable(G.consumeables) end)
@@ -431,7 +431,7 @@ function Sculio.pick_wheel_tarot(slot, only_set)
   if G.hand then G.hand:unhighlight_all() end
   for i = 1, 15 do
     local salt = 'sculio_immutable' .. tostring(slot or '') .. i .. tostring(G.GAME.round or 0)
-    local key = pool[math.floor(pseudohash(salt) * #pool) + 1]
+    local key = pool[math.floor(pseudoseed(salt) * #pool) + 1]
     local center = key and G.P_CENTERS[key]
     if center then
       -- Probe card only to validate that the Tarot can actually activate here
@@ -464,9 +464,18 @@ function Sculio.morph_wheel_into_tarot(card, slot, only_set)
   local center = Sculio.pick_wheel_tarot(slot, only_set)
   if not center then return nil end
 
-  card:flip()
-  play_sound('card1')
-  card:juice_up(0.3, 0.3)
+  -- One Tarot is centered; with Distorted Flow the first of two sits on the left
+  G.E_MANAGER:add_event(Event({ func = function()
+    if card.REMOVED then return true end
+    if card.area ~= G.play then G.play:emplace(card) end
+    local x_off = Sculio.distorted() and -G.CARD_W / 2 or 0
+    card:hard_set_T(G.play.T.x + G.play.T.w / 2 - G.CARD_W / 2 + x_off,
+      G.play.T.y + G.play.T.h / 2 - G.CARD_H / 2, G.CARD_W, G.CARD_H)
+    card:flip()
+    play_sound('card1')
+    card:juice_up(0.3, 0.3)
+    return true
+  end }))
 
   G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.3, func = function()
     if card.REMOVED then return true end
@@ -477,7 +486,7 @@ function Sculio.morph_wheel_into_tarot(card, slot, only_set)
   end }))
 
   local name = localize { type = 'name_text', key = center.key, set = center.set }
-  local colour = G.C.SET[center.set] or G.C.SECONDARY_SET[center.set]
+  local colour = G.C.SECONDARY_SET[center.set] or G.C.SET[center.set]
   G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.35, func = function()
     if card.REMOVED then return true end
     card:flip()
