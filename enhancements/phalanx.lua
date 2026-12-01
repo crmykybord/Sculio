@@ -2,7 +2,6 @@ SMODS.Enhancement {
   key = 'phalanx',
   atlas = 'Sculio_Enhancements',
   pos = { x = 3, y = 0 },
-
   config = { extra = { base = 1.05, per_card = 0.05 } },
   loc_vars = function(self, info_queue, card)
     local extra = self.config.extra

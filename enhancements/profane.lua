@@ -47,11 +47,7 @@ SMODS.Enhancement {
         end
       end
       card.ability.perma_bonus = (card.ability.perma_bonus or 0) + gain
-      return {
-        chips = gain,
-        chip_message = { message = localize('k_Sculio_profane_drain'), colour = G.C.CHIPS, },
-        message_card = victim,
-      }
+      return { chips = gain, chip_message = { message = localize('k_Sculio_profane_drain'), colour = G.C.CHIPS, }, message_card = victim, }
     end
   end,
 }

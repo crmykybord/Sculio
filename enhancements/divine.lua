@@ -13,7 +13,6 @@ SMODS.Enhancement {
     if card.repetition_trigger then return end
     local extra = card.ability.extra or self.config.extra
     local hand = G.GAME.current_round.hands_played
-
     local pool = {}
     for _, j in ipairs(G.jokers.cards) do
       if not j.gone and not j.debuff then pool[#pool + 1] = j end

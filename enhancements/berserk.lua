@@ -3,12 +3,10 @@ SMODS.Enhancement {
   atlas = 'centers',
   pos = { x = 5, y = 0 },
   prefix_config = { atlas = false },
-
   no_rank = true,
   no_suit = true,
   replace_base_card = true,
   always_scores = true,
-
   config = { extra = { reward = nil } },
   loc_vars = function(self, info_queue, card)
     return { vars = { 2, 4, 6 } }

@@ -27,7 +27,6 @@ SMODS.Enhancement {
   key = 'experimental',
   atlas = 'Sculio_Enhancements',
   pos = { x = 1, y = 0 },
-
   config = { extra = { count = 0, max = 7 } },
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_lead
