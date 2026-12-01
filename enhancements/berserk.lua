@@ -1,5 +1,5 @@
 SMODS.Enhancement {
-  key = 'siege',
+  key = 'berserk',
   atlas = 'centers',
   pos = { x = 5, y = 0 },
   prefix_config = { atlas = false },

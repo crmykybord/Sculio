@@ -45,7 +45,7 @@ end
 -- Temporarily disabled content: remove entries to re-enable
 local skip_files = {
   -- Disable until they have a proper sprite
-  ['siege.lua'] = true,
+  ['berserk.lua'] = true,
   ['trap.lua'] = true,
   -- Disabled until they have an effect
   ['09_arbitrariness.lua'] = true,

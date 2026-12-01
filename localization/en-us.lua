@@ -1301,8 +1301,8 @@ return {
           '{C:money}$#1# or $#2#{} sell value',
         },
       },
-      m_Sculio_siege = {
-        name = 'Siege Card',
+      m_Sculio_berserk = {
+        name = 'Berserk Card',
         text = {
           'No rank or suit,',
           'cannot be debuffed',
@@ -1540,7 +1540,7 @@ return {
         name = 'The Siege',
         text = {
           'Enhances {C:attention}1{} selected card',
-          'into a {C:attention}Siege Card{}',
+          'into a {C:attention}Berserk Card{}',
         },
       },
       c_Sculio_collapse = {

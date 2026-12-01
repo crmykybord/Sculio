@@ -1299,8 +1299,8 @@ return {
           '{C:money}$#1# o $#2#{} de valor de venta',
         },
       },
-      m_Sculio_siege = {
-        name = 'Carta Asedio',
+      m_Sculio_berserk = {
+        name = 'Carta Berserk',
         text = {
           'Sin categoría ni palo,',
           'no puede debilitarse',
@@ -1534,7 +1534,7 @@ return {
         name = 'El Asedio',
         text = {
           'Mejora {C:attention}1{} carta seleccionada',
-          'en {C:attention}Carta Asedio{}',
+          'en {C:attention}Carta Berserk{}',
         },
       },
       c_Sculio_collapse = {
