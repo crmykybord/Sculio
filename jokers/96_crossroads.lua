@@ -1,5 +1,3 @@
--- Crossroads: no effect yet. Skipped in Sculio.lua's skip_files until it has
--- one; the sprite is already paid for in the atlas. Values below are placeholders.
 SMODS.Joker {
   key = 'crossroads',
   attributes = {},
@@ -10,8 +8,8 @@ SMODS.Joker {
   config = {},
   unlocked = true,
   discovered = false,
-  rarity = 1, -- placeholder
+  rarity = 1,
   atlas = 'Sculio',
   pos = { x = 7, y = 9 },
-  cost = 4, -- placeholder
+  cost = 4,
 }

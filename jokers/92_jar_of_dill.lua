@@ -1,5 +1,3 @@
--- Jar of Dill: no effect yet. Skipped in Sculio.lua's skip_files until it has
--- one; the sprite is already paid for in the atlas. Values below are placeholders.
 SMODS.Joker {
   key = 'jar_of_dill',
   attributes = {},
@@ -10,8 +8,8 @@ SMODS.Joker {
   config = {},
   unlocked = true,
   discovered = false,
-  rarity = 1, -- placeholder
+  rarity = 1,
   atlas = 'Sculio',
   pos = { x = 3, y = 9 },
-  cost = 4, -- placeholder
+  cost = 4,
 }
