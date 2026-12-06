@@ -984,13 +984,17 @@ return {
       j_Sculio_crossroads = {
         name = 'Encrucijada',
         text = {
+          {
           'Si descartas exactamente {C:attention}1{} carta,',
           'crea un {C:attention}Consumible{} al azar',
           '{C:inactive}(Debe haber espacio){}',
+          },
+          {
           'Si tu {C:attention}primera mano{} de la ronda',
           'tiene solo {C:attention}1{} carta, crea un',
           '{C:attention}Comodín{} al azar',
           '{C:inactive}(Debe haber espacio){}',
+          }
         },
       },
       -- 96. Pinball Machine

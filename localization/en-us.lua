@@ -986,12 +986,16 @@ return {
       j_Sculio_crossroads = {
         name = 'Crossroads',
         text = {
+          {
           'When you discard exactly {C:attention}1{} card,',
           'create a random {C:attention}Consumable{}',
           '{C:inactive}(Must have room){}',
+          },
+          {
           'If your first hand of a round has only',
           '{C:attention}1{} card, create a random {C:attention}Joker{}',
           '{C:inactive}(Must have room){}',
+          }
         },
       },
       -- 96. Pinball Machine
@@ -1618,11 +1622,15 @@ return {
       c_Sculio_mercy_distorted_flow = {
         name = 'Mercy',
         text = {
+          {
           'Creates a {C:dark_edition}Negative{} Perishable copy',
           'of a random {C:attention}Joker{} that was',
           '{C:money}sold{} or {C:red}destroyed{}',
+          },
+          {
           '{C:green}#2# in #3# chance{} created Jokers are not Perishable',
           '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
+          },
         },
       },
     },
