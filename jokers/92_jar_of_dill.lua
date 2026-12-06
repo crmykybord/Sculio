@@ -8,10 +8,10 @@ SMODS.Joker {
   config = { extra = { probability = 0 } },
   unlocked = true,
   discovered = false,
-  rarity = 1,
+  rarity = 2,
   atlas = 'Sculio',
   pos = { x = 3, y = 9 },
-  cost = 4,
+  cost = 5,
   loc_vars = function(self, info_queue, card)
     return { vars = { card.ability.extra.probability } }
   end,

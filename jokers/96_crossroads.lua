@@ -22,10 +22,10 @@ SMODS.Joker {
   config = {},
   unlocked = true,
   discovered = false,
-  rarity = 1,
+  rarity = 2,
   atlas = 'Sculio',
   pos = { x = 7, y = 9 },
-  cost = 4,
+  cost = 5,
   calculate = function(self, card, context)
     if context.discard and context.full_hand and #context.full_hand == 1 then
       queue_random_card('Consumeables', G.consumeables, 'consumeable_buffer')
