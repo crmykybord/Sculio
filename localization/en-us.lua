@@ -1479,8 +1479,8 @@ return {
       c_Sculio_immutable_wheel = {
         name = 'The Immutable Wheel',
         text = {
-          'Activates the effect of a',
-          '{C:tarot}Tarot{} or {C:inverted}Inverted Tarot{} card at random',
+          'Activates the effect of a {C:tarot}Tarot{} or',
+          '{C:inverted}Inverted Tarot{} card at random',
           '{C:inactive,s:0.7}Always does something{}',
         },
       },
@@ -1550,8 +1550,8 @@ return {
         name = 'The Collapse',
         text = {
           'For every {C:diamonds}10 Diamonds{} in your deck,',
-          'give a random {C:dark_edition}Edition{}',
-          'to a random card in your hand',
+          'give a random {C:dark_edition}Edition{} to a',
+          'random card in your hand',
           '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){}',
         },
       },
@@ -1559,9 +1559,9 @@ return {
         name = 'The Collapse',
         text = {
           {
-            'For every {C:diamonds}5 Diamonds{} in your deck,',
-            'give a random {C:dark_edition}Edition{}',
-            'to a random card in your hand',
+            'For every {C:diamonds}10 Diamonds{} in your deck,',
+            'give a random {C:dark_edition}Edition{} to a',
+            'random card in your hand',
             '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){}',
           },
           {
@@ -1606,8 +1606,8 @@ return {
         name = 'The Cave',
         text = {
           'For every {C:spades}10 Spades{} in your',
-          'deck, cards held in hand permanently gain',
-          '{C:chips}+#3# Chips{}',
+          'deck, cards held in hand',
+          'permanently gain {C:chips}+#3# Chips{}',
           '{C:inactive}(Currently: {C:blue}+#2#{C:inactive} Chips){}',
         },
       },
