@@ -15,6 +15,9 @@ function Sculio.destroy_joker(card)
 
       G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, blockable = false,
         func = function()
+          if SMODS and SMODS.calculate_context then
+            SMODS.calculate_context({ joker_type_destroyed = true, card = card })
+          end
           G.jokers:remove_card(card)
           card:remove()
           card = nil
@@ -148,9 +151,13 @@ function Sculio:calculate(context)
     end
   end
 
-  -- Mercy: remember the last Joker sold
-  if context.selling_card and context.card and context.card.ability.set == 'Joker' then
-    G.GAME.Sculio_last_joker_sold = context.card.config.center_key
+  -- Mercy: remember every Joker sold or destroyed this run
+  if context.card and context.card.ability and context.card.ability.set == 'Joker'
+      and context.card.config and context.card.config.center_key
+      and (context.selling_card or context.joker_type_destroyed) then
+    local pool = G.GAME.Sculio_mercy_pool or {}
+    G.GAME.Sculio_mercy_pool = pool
+    pool[#pool + 1] = context.card.config.center_key
   end
 
   -- Sheriff: count every boss blind defeated this run, even before owning it
@@ -185,35 +192,9 @@ function Sculio.is_debuff_immune(target)
   return false
 end
 
--- Mercy: preserve the custom sell cost of revived jokers across set_cost().
--- Hook at load time (covers base-game/global set_cost calls).
-local _sculio_set_cost_ref = Card.set_cost
-function Card.set_cost(self)
-  local ret = _sculio_set_cost_ref(self)
-  if self and self.ability and self.ability.scuio_mercy_revived then
-    self.sell_cost = self.ability.scuio_mercy_sell
-  end
-  return ret
-end
-
--- Re-wrap at run start so this restoration runs after any mod that wrapped
--- Card.set_cost later (Paperback, etc.).
-if Game and Game.start_run then
-  local _sculio_game_start_run = Game.start_run
-  function Game:start_run(args)
-    if not Sculio._mercy_set_cost_wrapped then
-      local ref = Card.set_cost
-      Card.set_cost = function(self)
-        local ret = ref(self)
-        if self and self.ability and self.ability.scuio_mercy_revived then
-          self.sell_cost = self.ability.scuio_mercy_sell
-        end
-        return ret
-      end
-      Sculio._mercy_set_cost_wrapped = true
-    end
-    return _sculio_game_start_run(self, args)
-  end
+-- Mercy: keys of every Joker sold or destroyed this run, random pick source
+function Sculio.mercy_pool()
+  return (G.GAME and G.GAME.Sculio_mercy_pool) or {}
 end
 
 -- Check whether any registered Edition grants XChips before swapping the
@@ -268,7 +249,7 @@ function Sculio.reset_game_globals(run_start)
   if run_start then
     -- The Sane starts with itself in its own pool, so the first copy works
     G.GAME.Sculio_last_inverted = 'c_Sculio_sane'
-    G.GAME.Sculio_last_joker_sold = 'j_joker'
+    G.GAME.Sculio_mercy_pool = {}
     G.GAME.Sculio_bosses_beaten = 0
     -- Antumbra's gate starts at level 1; Orange Seal's reroll ledger at 0
     G.GAME.Sculio_antumbra_uses = 0
@@ -959,7 +940,7 @@ function Sculio.deck_picker_UIBox(pool)
 
   -- Counter that auto-updates as picks are made.
   local counter = DynaText({
-    string = { { prefix = 'Elige ', ref_table = Sculio, ref_value = 'seeking_remaining', suffix = ' carta(s)' } },
+    string = { { prefix = localize('k_Sculio_choose_prefix'), ref_table = Sculio, ref_value = 'seeking_remaining', suffix = localize('k_Sculio_choose_suffix') } },
     colours = { G.C.WHITE }, scale = 0.45, shadow = true,
   })
 
