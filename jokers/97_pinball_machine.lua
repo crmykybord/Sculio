@@ -5,7 +5,7 @@ SMODS.Joker {
   blueprint_compat = true,
   perishable_compat = true,
   rental_compat = true,
-  config = { extra = { chips = 18, mult = 4, dollars = 2 } },
+  config = { extra = { chips = 25, mult = 7, dollars = 3 } },
   unlocked = true,
   discovered = false,
   rarity = 3, -- Rare
