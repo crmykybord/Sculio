@@ -51,7 +51,6 @@ local skip_files = {
   ['09_arbitrariness.lua'] = true,
   ['17_the_siege.lua'] = true,
   ['92_jar_of_dill.lua'] = true,
-  ['96_crossroads.lua'] = true,
 }
 
 load_dir('jokers', skip_files)

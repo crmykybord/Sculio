@@ -983,7 +983,12 @@ return {
       j_Sculio_crossroads = {
         name = 'Crossroads',
         text = {
-          '{C:inactive}No effect{}',
+          'When you discard exactly {C:attention}1{} card,',
+          'create a random {C:attention}Consumable{}',
+          '{C:inactive}(Must have room){}',
+          'If your first hand of a round has only',
+          '{C:attention}1{} card, create a random {C:attention}Joker{}',
+          '{C:inactive}(Must have room){}',
         },
       },
       -- 96. Pinball Machine
