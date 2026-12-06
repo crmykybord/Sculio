@@ -18,6 +18,9 @@ SMODS.Consumable {
     local count = Sculio.distorted() and 3 or 2
     local no_room = Sculio.distorted()
     local pool = Sculio.inverted_pool()
+    for i = #pool, 1, -1 do
+      if pool[i] == card.config.center_key then table.remove(pool, i) end
+    end
     local selected = {}
     for i = 1, count do
       if #pool == 0 then break end
