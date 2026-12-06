@@ -1418,14 +1418,6 @@ return {
           'into {C:attention}Experimental Cards{}',
         },
       },
-      c_Sculio_scholar_distorted_flow = {
-        name = 'The Scholar',
-        text = {
-          'Enhances {C:attention}#1#{} selected cards into',
-          '{C:attention}Experimental Cards{} that activate at',
-          '{C:attention}5{} and pay {C:money}$15{}',
-        },
-      },
       c_Sculio_secularist = {
         name = 'The Secularist',
         text = {

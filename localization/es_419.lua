@@ -1413,14 +1413,6 @@ return {
           'en {C:attention}Cartas Experimentales{}',
         },
       },
-      c_Sculio_scholar_distorted_flow = {
-        name = 'El Erudito',
-        text = {
-          'Mejora {C:attention}#1#{} cartas seleccionadas en',
-          '{C:attention}Cartas Experimentales{} que se activan a',
-          '{C:attention}5{} y pagan {C:money}$15{}',
-        },
-      },
       c_Sculio_secularist = {
         name = 'La Laica',
         text = {

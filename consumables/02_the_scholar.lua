@@ -11,7 +11,7 @@ SMODS.Consumable {
     if not Sculio.distorted() then
       info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_experimental
     end
-    return { vars = { Sculio.max_highlighted(card) }, key = Sculio.distorted_key(self) }
+    return { vars = { Sculio.max_highlighted(card) } }
   end,
   can_use = function(self, card)
     return Sculio.can_select(card)
