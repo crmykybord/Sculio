@@ -1394,16 +1394,16 @@ return {
         text = {
           'Copia el último {C:inverted}Tarot Invertido{} usado',
           '{C:inactive}(Actualmente: #1#){}',
-          '{C:inactive,s:0.8}Si intenta a sí mismo, se convierte en {C:tarot,s:0.8}El Loco{}',
+          '{C:inactive,s:0.8}Se convierte en {C:tarot,s:0.8}El Loco{} {C:inactive,s:0.8}Si no hay nada que copiar',
         },
       },
       c_Sculio_sane_distorted_flow = {
         name = 'El Sensato',
         text = {
           'Copia el último {C:inverted}Tarot Invertido{} usado',
-          '{C:inactive}(Actualmente: #1#){}',
-          'también crea su contraparte',
+          "y también crea su contraparte",
           'del {C:tarot}tarot{}',
+          '{C:inactive}(Actualmente: #1#){}',
         },
       },
       c_Sculio_scholar = {
@@ -1508,7 +1508,7 @@ return {
         text = {
           'Selecciona {C:attention}#1#{} cartas. Las destruye y copia',
           'sus modificadores al azar en otras {C:attention}#2#{} cartas',
-          'de tu mano.',
+          'de tu mano',
         },
       },
       c_Sculio_rebirth_distorted_flow = {
@@ -1516,7 +1516,7 @@ return {
         text = {
           'Selecciona {C:attention}#1#{} cartas. Copia sus modificadores',
           'al azar en otras {C:attention}#2#{} cartas de tu mano',
-          'sin destruirlas.',
+          'sin destruirlas',
         },
       },
       c_Sculio_impatient = {
@@ -1545,51 +1545,65 @@ return {
       c_Sculio_collapse = {
         name = 'El Colapso',
         text = {
-          'Por cada {C:diamonds}10 Diamantes{} en tu Baraja,',
-          'otorga una {C:dark_edition}Edición{} al azar a una carta en mano',
+          'Por cada {C:diamonds}10 Diamantes{} en tu baraja,',
+          'otorga una {C:dark_edition}Edición{} al azar',
+          "a una carta en mano",
           '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){}',
         },
       },
       c_Sculio_collapse_distorted_flow = {
         name = 'El Colapso',
         text = {
-          'Por cada {C:diamonds}5 Diamantes{} en tu Baraja,',
-          'otorga una {C:dark_edition}Edición{} al azar a una carta en mano',
-          '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){},',
-          'las cartas afectadas orotgan {C:money}+$1{} al anotar',
+          {
+          'Por cada {C:diamonds}5 Diamantes{} en tu baraja,',
+          'otorga una {C:dark_edition}Edición{} al azar',
+          "a una carta en mano",
+          '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){}',
+          },
+          {
+          'Las cartas afectadas orotgan {C:money}+$1{} al anotar',
+          },
         },
       },
       c_Sculio_eclipse = {
         name = 'El Eclipse',
         text = {
-          'Por cada {C:clubs}10 Tréboles{} en tu Baraja,',
-          'las cartas en mano obtienen {C:mult}+#3# Multi{}',
+          'Por cada {C:clubs}10 Tréboles{} en tu',
+          'baraja, las cartas en mano',
+          "obtienen {C:mult}+#3# Multi{}",
           '{C:inactive}(Actualmente: {C:red}+#2#{C:inactive} Multi){}',
         },
       },
       c_Sculio_twilight = {
         name = 'El Crepúsculo',
         text = {
-          'Por cada {C:hearts}10 Corazones{} en tu Baraja,',
-          '{C:attention}#3#{} cartas al azar en mano reciben Mejoras',
+          'Por cada {C:hearts}10 Corazones{} en tu',
+          'baraja, {C:attention}#3#{} cartas al azar en mano',
+          "reciben una mejora",
           '{C:inactive}(Actualmente: {C:attention}#2#{C:inactive} Mejoras){}',
         },
       },
       c_Sculio_twilight_distorted_flow = {
         name = 'El Crepúsculo',
         text = {
-          'Por cada {C:hearts}10 Corazones{} en tu Baraja,',
-          '{C:attention}#3#{} cartas al azar en mano reciben Mejoras,',
-           'y tienen una prob. de {C:attention}#4# en #5#{}',
-          'de obtener un Sello',
+          {
+          'Por cada {C:hearts}10 Corazones{} en tu',
+          'baraja, {C:attention}#3#{} cartas al azar en mano',
+          "reciben una mejora",
           '{C:inactive}(Actualmente: {C:attention}#2#{C:inactive} Mejoras){}',
+          },
+          {
+          'Y tienen una prob. de {C:attention}#4# en #5#{}',
+          'de obtener un Sello',
+          },
         },
       },
       c_Sculio_cave = {
         name = 'La Cueva',
         text = {
-          'Por cada {C:spades}10 Espadas{} en tu Baraja,',
-          'las cartas en mano obtienen {C:chips}+#3# Fichas{}',
+          'Por cada {C:spades}10 Espadas{} en tu',
+          'baraja, las cartas en mano',
+          "obtienen {C:chips}+#3# Fichas{}",
           '{C:inactive}(Actualmente: {C:blue}+#2#{C:inactive} Fichas){}',
         },
       },

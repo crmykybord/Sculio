@@ -1398,17 +1398,16 @@ return {
         text = {
           'Copies the last {C:inverted}Inverted Tarot{} used',
           '{C:inactive}(Currently: #1#){}',
-          'Copies it {C:attention}x#2#{}; if it were to copy itself,',
-          'it becomes {C:attention}The Fool{} instead',
+          '{C:inactive,s:0.8}Becomes {C:tarot,s:0.8}The Fool{} {C:inactive,s:0.8}if there is nothing to copy{}',
         },
       },
       c_Sculio_sane_distorted_flow = {
         name = 'The Sane',
         text = {
           'Copies the last {C:inverted}Inverted Tarot{} used',
-          '{C:inactive}(Currently: #1#){}',
           'also creates its',
           '{C:tarot}Tarot{} counterpart',
+          '{C:inactive}(Currently: #1#){}',
         },
       },
       c_Sculio_scholar = {
@@ -1513,7 +1512,7 @@ return {
         text = {
           'Destroys {C:attention}#1#{} selected cards and copies',
           'their random modifiers onto {C:attention}#2#{} other cards',
-          'in your hand.',
+          'in your hand',
         },
       },
       c_Sculio_rebirth_distorted_flow = {
@@ -1521,7 +1520,7 @@ return {
         text = {
           'Select {C:attention}#1#{} cards. Copies their random modifiers',
           'onto {C:attention}#2#{} other cards in your hand',
-          'without destroying them.',
+          'without destroying them',
         },
       },
       c_Sculio_impatient = {
@@ -1551,53 +1550,63 @@ return {
         name = 'The Collapse',
         text = {
           'For every {C:diamonds}10 Diamonds{} in your deck,',
-          'give a random card in your hand a random {C:dark_edition}Edition{}',
+          'give a random {C:dark_edition}Edition{}',
+          'to a random card in your hand',
           '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){}',
         },
       },
       c_Sculio_collapse_distorted_flow = {
         name = 'The Collapse',
         text = {
-          'For every {C:diamonds}5 Diamonds{} in your deck,',
-          'give a random card in your hand a random {C:dark_edition}Edition{}',
-          '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){},',
-          'affected cards grant {C:money}+$1{} when scored',
+          {
+            'For every {C:diamonds}5 Diamonds{} in your deck,',
+            'give a random {C:dark_edition}Edition{}',
+            'to a random card in your hand',
+            '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){}',
+          },
+          {
+            'Affected cards give {C:money}+$1{} when scored',
+          },
         },
       },
       c_Sculio_eclipse = {
         name = 'The Eclipse',
         text = {
-          'For every {C:clubs}10 Clubs{} in your deck,',
-          'cards held in hand permanently gain',
-          '{C:mult}+#3# Mult{}',
+          'For every {C:clubs}10 Clubs{} in your',
+          'deck, cards held in hand',
+          'permanently gain {C:mult}+#3# Mult{}',
           '{C:inactive}(Currently: {C:red}+#2#{C:inactive} Mult){}',
         },
       },
       c_Sculio_twilight = {
         name = 'The Twilight',
         text = {
-          'For every {C:hearts}10 Hearts{} in your deck,',
-          '{C:attention}#3#{} random cards in your hand receive',
-          'random Enhancements',
+          'For every {C:hearts}10 Hearts{} in your',
+          'deck, {C:attention}#3#{} random cards in your hand',
+          'receive random Enhancements',
           '{C:inactive}(Currently: {C:attention}#2#{C:inactive} Enhancements){}',
         },
       },
       c_Sculio_twilight_distorted_flow = {
         name = 'The Twilight',
         text = {
-          'For every {C:hearts}10 Hearts{} in your deck,',
-          '{C:attention}#3#{} random cards in your hand receive',
-          'random Enhancements, and have a',
-          '{C:attention}#4# in #5#{} chance',
-          'to gain a Seal',
-          '{C:inactive}(Currently: {C:attention}#2#{C:inactive} Enhancements){}',
+          {
+            'For every {C:hearts}10 Hearts{} in your',
+            'deck, {C:attention}#3#{} random cards in your hand',
+            'receive random Enhancements',
+            '{C:inactive}(Currently: {C:attention}#2#{C:inactive} Enhancements){}',
+          },
+          {
+            'They also have a {C:attention}#4# in #5#{} chance',
+            'to gain a Seal',
+          },
         },
       },
       c_Sculio_cave = {
         name = 'The Cave',
         text = {
-          'For every {C:spades}10 Spades{} in your deck,',
-          'cards held in hand permanently gain',
+          'For every {C:spades}10 Spades{} in your',
+          'deck, cards held in hand permanently gain',
           '{C:chips}+#3# Chips{}',
           '{C:inactive}(Currently: {C:blue}+#2#{C:inactive} Chips){}',
         },
@@ -1606,8 +1615,7 @@ return {
         name = 'Mercy',
         text = {
           'Creates a {C:dark_edition}Negative{} Perishable copy',
-          'of a random {C:attention}Joker{} that was',
-          '{C:money}sold{} or {C:red}destroyed{}',
+          'of a random {C:attention}Joker{} {C:money}sold{} or {C:red}destroyed{}',
           '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
         },
       },
@@ -1615,13 +1623,13 @@ return {
         name = 'Mercy',
         text = {
           {
-          'Creates a {C:dark_edition}Negative{} Perishable copy',
-          'of a random {C:attention}Joker{} that was',
-          '{C:money}sold{} or {C:red}destroyed{}',
+            'Creates a {C:dark_edition}Negative{} Perishable copy',
+            'of a random {C:attention}Joker{} {C:money}sold{} or {C:red}destroyed{}',
+            '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
           },
           {
-          '{C:green}#2# in #3# chance{} created Jokers are not Perishable',
-          '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
+            '{C:green}#2# in #3# chance{} the Joker',
+            'created is not Perishable',
           },
         },
       },
