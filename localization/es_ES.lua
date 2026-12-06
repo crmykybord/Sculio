@@ -1545,17 +1545,17 @@ return {
       c_Sculio_collapse = {
         name = 'El Colapso',
         text = {
-          'Por cada {C:diamonds}#1# Diamantes{} en tu Baraja,',
+          'Por cada {C:diamonds}10 Diamantes{} en tu Baraja,',
           'otorga una {C:dark_edition}Edición{} al azar a una carta en mano',
-          '{C:inactive}(Actualmente: {C:dark_edition}+#2#{C:inactive} Ediciones){}',
+          '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){}',
         },
       },
       c_Sculio_collapse_distorted_flow = {
         name = 'El Colapso',
         text = {
-          'Por cada {C:diamonds}#1# Diamantes{} en tu Baraja,',
+          'Por cada {C:diamonds}5 Diamantes{} en tu Baraja,',
           'otorga una {C:dark_edition}Edición{} al azar a una carta en mano',
-          '{C:inactive}(Actualmente: {C:dark_edition}+#2#{C:inactive} Ediciones){},',
+          '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){},',
           'las cartas afectadas orotgan {C:money}+$1{} al anotar',
         },
       },

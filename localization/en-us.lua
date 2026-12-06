@@ -1550,17 +1550,17 @@ return {
       c_Sculio_collapse = {
         name = 'The Collapse',
         text = {
-          'For every {C:diamonds}#1# Diamonds{} in your deck,',
+          'For every {C:diamonds}10 Diamonds{} in your deck,',
           'give a random card in your hand a random {C:dark_edition}Edition{}',
-          '{C:inactive}(Currently: {C:dark_edition}+#2#{C:inactive} Editions){}',
+          '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){}',
         },
       },
       c_Sculio_collapse_distorted_flow = {
         name = 'The Collapse',
         text = {
-          'For every {C:diamonds}#1# Diamonds{} in your deck,',
+          'For every {C:diamonds}5 Diamonds{} in your deck,',
           'give a random card in your hand a random {C:dark_edition}Edition{}',
-          '{C:inactive}(Currently: {C:dark_edition}+#2#{C:inactive} Editions){},',
+          '{C:inactive}(Currently: {C:dark_edition}+#1#{C:inactive} Editions){},',
           'affected cards grant {C:money}+$1{} when scored',
         },
       },

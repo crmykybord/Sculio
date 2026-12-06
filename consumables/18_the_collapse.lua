@@ -7,9 +7,8 @@ SMODS.Consumable {
   discovered = false,
   cost = 3,
   loc_vars = function(self, info_queue, card)
-    local step = Sculio.distorted() and 5 or 10
-    local stacks = math.floor(Sculio.count_suit_deck('Diamonds') / step)
-    return { vars = { step, stacks }, key = Sculio.distorted_key(self) }
+    local stacks = math.floor(Sculio.count_suit_deck('Diamonds') / (Sculio.distorted() and 5 or 10))
+    return { vars = { stacks }, key = Sculio.distorted_key(self) }
   end,
   can_use = function(self, card)
     local step = Sculio.distorted() and 5 or 10
