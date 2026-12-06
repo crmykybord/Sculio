@@ -1592,7 +1592,7 @@ return {
         name = 'Piedad',
         text = {
           'Crea una copia {C:dark_edition}Negativa{} perecedera',
-          'de un Comodín vendido o destruido',
+          'de un Comodín {C:money}vendido{} o {C:red}destruido{}',
           '{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}',
         },
       },
@@ -1601,7 +1601,7 @@ return {
         text = {
           {
           'Crea una copia {C:dark_edition}Negativa{} perecedera',
-          'de un Comodín vendido o destruido',
+          'de un Comodín {C:money}vendido{} o {C:red}destruido{}',
           "{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}",
           },
           {
