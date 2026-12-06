@@ -1,13 +1,13 @@
 SMODS.Joker {
   key = 'stonks',
-  attributes = { 'mult', 'boss_blind', 'scaling' },
-  config = { extra = { mult = 2 } },
+  attributes = { 'mult', 'scaling' },
+  config = { extra = { mult = 0 } },
   unlocked = true,
   discovered = false,
   rarity = 2, -- Uncommon
   atlas = 'Sculio',
   pos = { x = 4, y = 0 },
-  cost = 7,
+  cost = 6,
   eternal_compat = true,
   blueprint_compat = true,
   perishable_compat = false,
@@ -20,9 +20,16 @@ SMODS.Joker {
       return { mult = card.ability.extra.mult }
     end
 
-    if context.end_of_round and context.main_eval and not context.game_over and not context.blueprint and G.GAME.blind.boss then
-      card.ability.extra.mult = card.ability.extra.mult * 2
-      return { message = localize('k_upgrade_ex') }
+    if context.end_of_round and context.main_eval and not context.game_over and not context.blueprint then
+      local interest = 0
+      if not G.GAME.modifiers.no_interest and G.GAME.dollars >= 5 then
+        interest = (G.GAME.interest_amount or 0)
+          * math.min(math.floor(G.GAME.dollars / 5), (G.GAME.interest_cap or 0) / 5)
+      end
+      if interest > 0 then
+        card.ability.extra.mult = card.ability.extra.mult + interest
+        return { message = localize('k_upgrade_ex') }
+      end
     end
   end
 }

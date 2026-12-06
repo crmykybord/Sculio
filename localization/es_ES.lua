@@ -136,8 +136,8 @@ return {
       j_Sculio_stonks = {
         name = 'Comodín Inversionista',
         text = {
-          'El {C:mult}+Multi{} de este comodín se',
-          '{C:attention}duplica{} después de cada ciega jefe',
+          'Obtiene {C:mult}+1{} Multi por cada',
+          '{C:money}$1{} de {C:attention}interés{} generado',
           '{C:inactive}(Actualmente {C:mult}+#1#{}{C:inactive} Multi)'
         },
       },

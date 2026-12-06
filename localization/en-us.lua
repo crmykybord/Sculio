@@ -138,8 +138,8 @@ return {
       j_Sculio_stonks = {
         name = 'Wall Street Joker',
         text = {
-          'The {C:mult}+Mult{} for this Joker',
-          '{C:attention}doubles{} after every boss blind',
+          'Gains {C:mult}+1{} Mult for every {C:money}$1{}',
+          'of {C:attention}interest{} earned',
           '{C:inactive}(Currently {C:mult}+#1#{}{C:inactive} Mult)'
         },
       },
