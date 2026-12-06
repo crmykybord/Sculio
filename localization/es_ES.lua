@@ -448,7 +448,7 @@ return {
       j_Sculio_pharaoh = {
         name = 'Faraón',
         text = {
-          '{C:red}Debilita{} todas las {C:attention}cartas de{}',
+          '{C:red}Debilita{} todas las {C:attention}cartas{}',
           '{C:attention}enumeradas{} y las {C:attention}cartas de figura{}',
           'otorgan {X:mult,C:white}X#1#{} al anotar'
         },
@@ -1592,17 +1592,22 @@ return {
         name = 'Piedad',
         text = {
           'Crea una copia {C:dark_edition}Negativa{} perecedera',
-          'de un Comodín vendido o destruido al azar',
+          'de un Comodín vendido o destruido',
           '{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}',
         },
       },
       c_Sculio_mercy_distorted_flow = {
         name = 'Piedad',
         text = {
+          {
           'Crea una copia {C:dark_edition}Negativa{} perecedera',
-          'de un Comodín vendido o destruido al azar',
-          'Prob. de {C:green}1 en 3{C:inactive} de no ser perecedera',
-          '{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}',
+          'de un Comodín vendido o destruido',
+          "{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}",
+          },
+          {
+          'Prob. de {C:green}1 en 3{C:inactive} de no',
+          "tener sticker perecedero"
+          }
         },
       },
     },
