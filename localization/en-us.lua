@@ -1601,19 +1601,18 @@ return {
       c_Sculio_mercy = {
         name = 'Mercy',
         text = {
-          'Creates a {C:dark_edition}Negative{}#2# copy',
-          'of the last Joker sold',
-          '{C:inactive}(Currently: #1#){}',
-          '{C:inactive,s:0.7}(Has #3# sell value){}',
+          'Creates a {C:dark_edition}Negative{} Perishable copy',
+          'of a random sold or destroyed Joker',
+          '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
         },
       },
       c_Sculio_mercy_distorted_flow = {
         name = 'Mercy',
         text = {
-          'Creates a {C:dark_edition}Negative{} copy',
-          'of the last Joker sold',
-          '{C:inactive}(Currently: #1#){}',
-          '{C:inactive,s:0.7}(No sell value){}',
+          'Creates a {C:dark_edition}Negative{} Perishable copy',
+          'of a random sold or destroyed Joker',
+          '{C:green}1 in 3 chance{} created Jokers are not Perishable',
+          '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
         },
       },
     },
@@ -1637,7 +1636,6 @@ return {
       k_Sculio_profane_drain = 'Drain',
       k_Sculio_plus_inverted = '+1 Inverted Tarot',
       k_inverted_tarot_sculio = 'Inverted Tarot',
-      Sculio_perishable_suffix = ', Perishable',
       b_inverted_tarot_sculio_cards = 'Inverted Tarots',
       k_booster_group_sculio_inverted = 'Inverted Arcana Pack',
       k_Sculio_plus_hermit = '+1 The Hermit',
@@ -1648,6 +1646,8 @@ return {
       k_Sculio_top_10_negative = 'Negative',
       k_Sculio_plus_tag = '+1 Tag',
       k_Sculio_select = 'Select',
+      k_Sculio_choose_prefix = 'Choose ',
+      k_Sculio_choose_suffix = ' card(s)',
     },
     v_dictionary = {
       k_Sculio_crooked_stole = 'Stole $#1#',

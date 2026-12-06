@@ -6,47 +6,38 @@ SMODS.Consumable {
   unlocked = true,
   discovered = false,
   cost = 3,
-  config = { extra = { sell_penalty = 1, distorted_sell = 0 } },
   loc_vars = function(self, info_queue, card)
-    local last = G.GAME.Sculio_last_joker_sold
-    local name = localize('k_none')
-    if last then
-      name = localize { type = 'name_text', key = G.P_CENTERS[last].key, set = G.P_CENTERS[last].set }
-    end
+    local count = #Sculio.mercy_pool()
     if Sculio.distorted() then
-      return { vars = { name }, key = Sculio.distorted_key(self) }
+      return { vars = { count }, key = Sculio.distorted_key(self) }
     end
-    local penalty = '-$' .. self.config.extra.sell_penalty
-    return { vars = { name, localize('Sculio_perishable_suffix'), penalty } }
+    return { vars = { count } }
   end,
   can_use = function(self, card)
-    return G.GAME.Sculio_last_joker_sold ~= nil
+    return #Sculio.mercy_pool() > 0
   end,
   use = function(self, card, area, copier)
     Sculio.track_inverted_use(card)
-    local last_joker = G.GAME.Sculio_last_joker_sold
-    local extra = self.config.extra
+    local pool = Sculio.mercy_pool()
+    local key = pseudorandom_element(pool, pseudoseed('sculio_mercy'))
     local distorted = Sculio.distorted()
     G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.4, func = function()
       play_sound('timpani')
       local new_card = SMODS.create_card({
         set = 'Joker',
         area = G.jokers,
-        key = last_joker,
+        key = key,
         key_append = 'sculio_mercy',
         no_edition = true,
       })
       new_card:add_to_deck()
       G.jokers:emplace(new_card)
       new_card:set_edition({ negative = true }, true)
-      if not distorted and SMODS.Stickers.perishable and SMODS.Stickers.perishable.apply then
+      -- Distorted Flow: 1 in 3 chance the created Joker is not Perishable
+      local perishable = not (distorted and pseudorandom('sculio_mercy_perishable') < 1 / 3)
+      if perishable and SMODS.Stickers.perishable and SMODS.Stickers.perishable.apply then
         SMODS.Stickers.perishable:apply(new_card, true)
       end
-      -- Keep the penalty sell cost across later set_cost() calls (inflation,
-      -- Astronomer, rental sticker, Paperback, etc.).
-      new_card.ability.scuio_mercy_revived = true
-      new_card.ability.scuio_mercy_sell = distorted and extra.distorted_sell or -extra.sell_penalty
-      new_card.sell_cost = new_card.ability.scuio_mercy_sell
       card:juice_up(0.3, 0.5)
       return true
     end }))

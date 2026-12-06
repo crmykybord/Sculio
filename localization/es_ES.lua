@@ -1591,19 +1591,18 @@ return {
       c_Sculio_mercy = {
         name = 'Piedad',
         text = {
-          'Crea una copia {C:dark_edition}Negativa{}#2#',
-          'del último Comodín vendido',
-          '{C:inactive}(Actualmente: #1#){}',
-          '{C:inactive,s:0.7}(Tiene #3# de valor de venta){}',
+          'Crea una copia {C:dark_edition}Negativa{} perecedera',
+          'de un Comodín vendido o destruido al azar',
+          '{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}',
         },
       },
       c_Sculio_mercy_distorted_flow = {
         name = 'Piedad',
         text = {
-          'Crea una copia {C:dark_edition}Negativa{}',
-          'del último Comodín vendido',
-          '{C:inactive}(Actualmente: #1#){}',
-          '{C:inactive,s:0.7}(No tiene valor de venta){}',
+          'Crea una copia {C:dark_edition}Negativa{} perecedera',
+          'de un Comodín vendido o destruido al azar',
+          'Prob. de {C:green}1 en 3{C:inactive} de no ser perecedera',
+          '{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}',
         },
       },
     },
@@ -1625,7 +1624,6 @@ return {
       k_Sculio_profane_drain = 'Dranada',
       k_Sculio_plus_inverted = '+1 Tarot Invertido',
       k_inverted_tarot_sculio = 'Tarot Invertido',
-      Sculio_perishable_suffix = ' y Perecedera',
       b_inverted_tarot_sculio_cards = 'Tarots Invertidos',
       k_booster_group_sculio_inverted = '¿Paquete arcano?',
       k_Sculio_plus_hermit = '+1 El Ermitaño',
@@ -1636,6 +1634,8 @@ return {
       k_Sculio_top_10_negative = 'Negativo',
       k_Sculio_plus_tag = '+1 Etiqueta',
       k_Sculio_select = 'Elegir',
+      k_Sculio_choose_prefix = 'Elige ',
+      k_Sculio_choose_suffix = ' carta(s)',
     },
     v_dictionary = {
       k_Sculio_crooked_stole = 'Robó $#1#',
