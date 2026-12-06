@@ -20,6 +20,9 @@ SMODS.Consumable {
     Sculio.track_inverted_use(card)
     local pool = Sculio.mercy_pool()
     local key = pseudorandom_element(pool, pseudoseed('sculio_mercy'))
+    for i = #pool, 1, -1 do
+      if pool[i] == key then table.remove(pool, i) end
+    end
     local distorted = Sculio.distorted()
     G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.4, func = function()
       play_sound('timpani')
@@ -38,6 +41,8 @@ SMODS.Consumable {
       if perishable and SMODS.Stickers.perishable and SMODS.Stickers.perishable.apply then
         SMODS.Stickers.perishable:apply(new_card, true)
       end
+      new_card.ability.extra_value = (new_card.ability.extra_value or 0) - new_card.sell_cost + 1
+      new_card:set_cost()
       card:juice_up(0.3, 0.5)
       return true
     end }))
