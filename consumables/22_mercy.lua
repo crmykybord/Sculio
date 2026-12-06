@@ -9,7 +9,8 @@ SMODS.Consumable {
   loc_vars = function(self, info_queue, card)
     local count = #Sculio.mercy_pool()
     if Sculio.distorted() then
-      return { vars = { count }, key = Sculio.distorted_key(self) }
+      local numerator, denominator = SMODS.get_probability_vars(card, 1, 3, 'sculio_mercy_perishable')
+      return { vars = { count, numerator, denominator }, key = Sculio.distorted_key(self) }
     end
     return { vars = { count } }
   end,
@@ -24,6 +25,8 @@ SMODS.Consumable {
       if pool[i] == key then table.remove(pool, i) end
     end
     local distorted = Sculio.distorted()
+    local perishable = not (distorted and SMODS.pseudorandom_probability(
+      card, 'sculio_mercy_perishable', 1, 3, 'sculio_mercy_perishable'))
     G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.4, func = function()
       play_sound('timpani')
       local new_card = SMODS.create_card({
@@ -36,8 +39,6 @@ SMODS.Consumable {
       new_card:add_to_deck()
       G.jokers:emplace(new_card)
       new_card:set_edition({ negative = true }, true)
-      -- Distorted Flow: 1 in 3 chance the created Joker is not Perishable
-      local perishable = not (distorted and pseudorandom('sculio_mercy_perishable') < 1 / 3)
       if perishable and SMODS.Stickers.perishable and SMODS.Stickers.perishable.apply then
         SMODS.Stickers.perishable:apply(new_card, true)
       end

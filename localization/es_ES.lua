@@ -1614,7 +1614,7 @@ return {
           "{C:inactive}(Actualmente {C:attention}#1#{C:inactive} Comodines disponibles){}",
           },
           {
-          'Prob. de {C:green}1 en 3{C:inactive} de no',
+          'Prob. de {C:green}#2# en #3#{C:inactive} de no',
           "tener sticker perecedero"
           }
         },

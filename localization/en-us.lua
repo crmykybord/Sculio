@@ -1621,7 +1621,7 @@ return {
           'Creates a {C:dark_edition}Negative{} Perishable copy',
           'of a random {C:attention}Joker{} that was',
           '{C:money}sold{} or {C:red}destroyed{}',
-          '{C:green}1 in 3 chance{} created Jokers are not Perishable',
+          '{C:green}#2# in #3# chance{} created Jokers are not Perishable',
           '{C:inactive}(Currently {C:attention}#1#{C:inactive} Jokers available){}',
         },
       },
