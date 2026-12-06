@@ -948,7 +948,10 @@ return {
       j_Sculio_jar_of_dill = {
         name = 'Jar of Dill',
         text = {
-          '{C:inactive}No effect{}',
+          'When a {C:attention}Lucky Card{} is destroyed,',
+          'all probabilities gain {C:green}+0.25{}',
+          '{C:inactive}(Max. {C:green}+5{}{C:inactive}){}',
+          '{C:inactive}(Currently {C:green}+#1#{C:inactive}){}',
         },
       },
       -- 92. Red Dacca

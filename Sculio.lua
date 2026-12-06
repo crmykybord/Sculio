@@ -50,7 +50,6 @@ local skip_files = {
   -- Disabled until they have an effect
   ['09_arbitrariness.lua'] = true,
   ['17_the_siege.lua'] = true,
-  ['92_jar_of_dill.lua'] = true,
 }
 
 load_dir('jokers', skip_files)

@@ -946,7 +946,10 @@ return {
       j_Sculio_jar_of_dill = {
         name = 'Frasco de Eneldo',
         text = {
-          '{C:inactive}Sin efecto{}',
+          'Al destruir una {C:attention}Carta de la Suerte{},',
+          'otorga {C:green}+0.25{} a todas las probabilidades',
+          '{C:inactive}(Máx. {C:green}+5{}{C:inactive}){}',
+          '{C:inactive}(Actualmente {C:green}+#1#{C:inactive}){}',
         },
       },
       -- 92. Red Dacca
