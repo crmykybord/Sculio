@@ -20,7 +20,7 @@ SMODS.Consumable {
         ref_table = card, ref_value = 'REMOVED', stop_val = true,
         func = function()
           if not card.REMOVED then return false end
-          Sculio.invoke_random_tarot(2, 'inverted_tarot_sculio', G.CARD_W)
+          Sculio.invoke_random_tarot(2, 'inverted_tarot_sculio', G.CARD_W / 2)
           return true
         end
       }))

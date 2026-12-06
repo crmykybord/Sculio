@@ -2,7 +2,6 @@ SMODS.Enhancement {
   key = 'smeared',
   atlas = 'Sculio_Enhancements',
   pos = { x = 6, y = 0 },
-
   config = {},
   loc_vars = function(self, info_queue, card)
     return { vars = { Sculio.distorted() and 2.25 or 1.75 } }

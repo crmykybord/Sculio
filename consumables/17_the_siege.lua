@@ -8,7 +8,7 @@ SMODS.Consumable {
   cost = 3,
   config = { max_highlighted = 1 },
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_siege
+    info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_berserk
     return { vars = { 2, 4, 6 } }
   end,
   can_use = function(self, card)
@@ -16,6 +16,6 @@ SMODS.Consumable {
   end,
   use = function(self, card, area, copier)
     Sculio.track_inverted_use(card)
-    Sculio.enhance_highlighted('m_Sculio_siege', Sculio.max_highlighted(card), card)
+    Sculio.enhance_highlighted('m_Sculio_berserk', Sculio.max_highlighted(card), card)
   end,
 }

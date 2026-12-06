@@ -27,7 +27,6 @@ SMODS.Enhancement {
   key = 'experimental',
   atlas = 'Sculio_Enhancements',
   pos = { x = 1, y = 0 },
-
   config = { extra = { count = 0, max = 7 } },
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_lead
@@ -39,7 +38,7 @@ SMODS.Enhancement {
     return { vars = vars, key = key }
   end,
   calculate = function(self, card, context)
-    if context.main_scoring and context.cardarea == G.play and not context.retrigger_joker and not (card and card.repetition_trigger) then
+    if context.main_scoring and context.cardarea == G.play and not context.retrigger_joker_check then
       if card.ability.extra.done then return end
       card.ability.extra.count = card.ability.extra.count + 1
       if card.ability.extra.count >= card.ability.extra.max then

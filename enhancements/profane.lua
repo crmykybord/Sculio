@@ -2,7 +2,6 @@ SMODS.Enhancement {
   key = 'profane',
   atlas = 'Sculio_Enhancements',
   pos = { x = 5, y = 0 },
-
   config = { bonus = 0, extra = { drain = 1, gain = 8, distorted_gain = 15 } },
   loc_vars = function(self, info_queue, card)
     local extra = card and card.ability and card.ability.extra or self.config.extra
@@ -16,24 +15,18 @@ SMODS.Enhancement {
       local extra = card.ability.extra or self.config.extra
       local gain = Sculio.distorted() and extra.distorted_gain or extra.gain
       -- Distorted Flow: no drain, just a stronger bonus
+      local victim
       if not Sculio.distorted() then
-        -- Prefer cards that don't share this enhancement (70-30)
-        local different, same = {}, {}
+        -- Profane cards cannot be drained by other Profane cards
+        local different = {}
         for _, c in ipairs(G.hand and G.hand.cards or {}) do
-          if c ~= card and not c.debuff then
-            if SMODS.has_enhancement(c, 'm_Sculio_profane') then
-              same[#same + 1] = c
-            else
-              different[#different + 1] = c
-            end
+          if c ~= card and not c.debuff and not SMODS.has_enhancement(c, 'm_Sculio_profane') then
+            different[#different + 1] = c
           end
         end
-        local pool = pseudorandom('sculio_profane') < 0.7 and different or same
-        if not next(pool) then pool = next(different) and different or same end
-        local victim = pool and #pool > 0 and pseudorandom_element(pool, pseudoseed('sculio_profane_v'))
+        victim = #different > 0 and pseudorandom_element(different, pseudoseed('sculio_profane_v'))
         if victim then
           G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.2, func = function()
-            -- ponytail: scaling drain, never touches base so deck order is stable
             victim.ability.perma_bonus = (victim.ability.perma_bonus or 0) - extra.drain
             victim:juice_up(0.3, 0.4)
             local total = (victim.base.nominal or 0) + (victim.ability.bonus or 0) + (victim.ability.perma_bonus or 0)
@@ -54,11 +47,7 @@ SMODS.Enhancement {
         end
       end
       card.ability.perma_bonus = (card.ability.perma_bonus or 0) + gain
-      return {
-        chips = gain,
-        message = localize { type = 'variable', key = 'a_chips', vars = { gain } },
-        colour = G.C.CHIPS,
-      }
+      return { chips = gain, chip_message = { message = localize('k_Sculio_profane_drain'), colour = G.C.CHIPS, }, message_card = victim, }
     end
   end,
 }

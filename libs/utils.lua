@@ -15,6 +15,9 @@ function Sculio.destroy_joker(card)
 
       G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.3, blockable = false,
         func = function()
+          if SMODS and SMODS.calculate_context then
+            SMODS.calculate_context({ joker_type_destroyed = true, card = card })
+          end
           G.jokers:remove_card(card)
           card:remove()
           card = nil
@@ -148,9 +151,13 @@ function Sculio:calculate(context)
     end
   end
 
-  -- Mercy: remember the last Joker sold
-  if context.selling_card and context.card and context.card.ability.set == 'Joker' then
-    G.GAME.Sculio_last_joker_sold = context.card.config.center_key
+  -- Mercy: remember every Joker sold or destroyed this run
+  if context.card and context.card.ability and context.card.ability.set == 'Joker'
+      and context.card.config and context.card.config.center_key
+      and (context.selling_card or context.joker_type_destroyed) then
+    local pool = G.GAME.Sculio_mercy_pool or {}
+    G.GAME.Sculio_mercy_pool = pool
+    pool[#pool + 1] = context.card.config.center_key
   end
 
   -- Sheriff: count every boss blind defeated this run, even before owning it
@@ -183,6 +190,11 @@ function Sculio.is_debuff_immune(target)
     if v == 'prevent_debuff' then return true end
   end
   return false
+end
+
+-- Mercy: keys of every Joker sold or destroyed this run, random pick source
+function Sculio.mercy_pool()
+  return (G.GAME and G.GAME.Sculio_mercy_pool) or {}
 end
 
 -- Check whether any registered Edition grants XChips before swapping the
@@ -237,7 +249,7 @@ function Sculio.reset_game_globals(run_start)
   if run_start then
     -- The Sane starts with itself in its own pool, so the first copy works
     G.GAME.Sculio_last_inverted = 'c_Sculio_sane'
-    G.GAME.Sculio_last_joker_sold = 'j_joker'
+    G.GAME.Sculio_mercy_pool = {}
     G.GAME.Sculio_bosses_beaten = 0
     -- Antumbra's gate starts at level 1; Orange Seal's reroll ledger at 0
     G.GAME.Sculio_antumbra_uses = 0
@@ -342,7 +354,7 @@ function Sculio.invoke_random_tarot(slot, only_set, x_off, on_done)
   if G.hand then G.hand:unhighlight_all() end
   for i = 1, 15 do
     local salt = 'sculio_immutable' .. tostring(slot or '') .. i .. tostring(G.GAME.round or 0)
-    local key = pool[math.floor(pseudohash(salt) * #pool) + 1]
+    local key = pool[math.floor(pseudoseed(salt) * #pool) + 1]
     local center = key and G.P_CENTERS[key]
     if center then
       local new_card = Card(
@@ -368,7 +380,7 @@ function Sculio.invoke_random_tarot(slot, only_set, x_off, on_done)
       if enough and Sculio.tarot_usable(center, new_card) then
         local name = localize { type = 'name_text', key = center.key, set = center.set }
         card_eval_status_text(new_card, 'extra', nil, nil, nil,
-          { message = name, colour = G.C.SET[center.set] or G.C.SECONDARY_SET[center.set] })
+          { message = name, colour = G.C.SECONDARY_SET[center.set] or G.C.SET[center.set] })
         G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.2, func = function()
           new_card:start_materialize()
           local ok, err = pcall(function() new_card:use_consumeable(G.consumeables) end)
@@ -400,7 +412,7 @@ function Sculio.pick_wheel_tarot(slot, only_set)
   if G.hand then G.hand:unhighlight_all() end
   for i = 1, 15 do
     local salt = 'sculio_immutable' .. tostring(slot or '') .. i .. tostring(G.GAME.round or 0)
-    local key = pool[math.floor(pseudohash(salt) * #pool) + 1]
+    local key = pool[math.floor(pseudoseed(salt) * #pool) + 1]
     local center = key and G.P_CENTERS[key]
     if center then
       -- Probe card only to validate that the Tarot can actually activate here
@@ -433,9 +445,18 @@ function Sculio.morph_wheel_into_tarot(card, slot, only_set)
   local center = Sculio.pick_wheel_tarot(slot, only_set)
   if not center then return nil end
 
-  card:flip()
-  play_sound('card1')
-  card:juice_up(0.3, 0.3)
+  -- One Tarot is centered; with Distorted Flow the first of two sits on the left
+  G.E_MANAGER:add_event(Event({ func = function()
+    if card.REMOVED then return true end
+    if card.area ~= G.play then G.play:emplace(card) end
+    local x_off = Sculio.distorted() and -G.CARD_W / 2 or 0
+    card:hard_set_T(G.play.T.x + G.play.T.w / 2 - G.CARD_W / 2 + x_off,
+      G.play.T.y + G.play.T.h / 2 - G.CARD_H / 2, G.CARD_W, G.CARD_H)
+    card:flip()
+    play_sound('card1')
+    card:juice_up(0.3, 0.3)
+    return true
+  end }))
 
   G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.3, func = function()
     if card.REMOVED then return true end
@@ -446,7 +467,7 @@ function Sculio.morph_wheel_into_tarot(card, slot, only_set)
   end }))
 
   local name = localize { type = 'name_text', key = center.key, set = center.set }
-  local colour = G.C.SET[center.set] or G.C.SECONDARY_SET[center.set]
+  local colour = G.C.SECONDARY_SET[center.set] or G.C.SET[center.set]
   G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.35, func = function()
     if card.REMOVED then return true end
     card:flip()
@@ -775,12 +796,21 @@ end
 -- round_resets (the per-ante budget vanilla copies into current_round at round
 -- start) and the current round on the spot.
 function Sculio.grant_orange_rerolls()
+  if not (G.GAME and G.GAME.round_resets and G.GAME.current_round) then return end
   local count = Sculio.count_seal('Sculio_orange')
   local granted = G.GAME.Sculio_orange_granted or 0
   if count ~= granted then
     SMODS.change_free_rerolls(count - granted)
     G.GAME.Sculio_orange_granted = count
   end
+end
+
+-- Apply Orange Seal rerolls immediately, including when a seal changes mid-shop.
+local set_seal_ref = Card.set_seal
+function Card:set_seal(...)
+  local ret = set_seal_ref(self, ...)
+  Sculio.grant_orange_rerolls()
+  return ret
 end
 
 -- Deck picker: pause + overlay showing the REAL cards of G.deck. Previews are
@@ -910,7 +940,7 @@ function Sculio.deck_picker_UIBox(pool)
 
   -- Counter that auto-updates as picks are made.
   local counter = DynaText({
-    string = { { prefix = 'Elige ', ref_table = Sculio, ref_value = 'seeking_remaining', suffix = ' carta(s)' } },
+    string = { { prefix = localize('k_Sculio_choose_prefix'), ref_table = Sculio, ref_value = 'seeking_remaining', suffix = localize('k_Sculio_choose_suffix') } },
     colours = { G.C.WHITE }, scale = 0.45, shadow = true,
   })
 

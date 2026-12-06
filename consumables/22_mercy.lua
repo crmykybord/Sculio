@@ -6,43 +6,44 @@ SMODS.Consumable {
   unlocked = true,
   discovered = false,
   cost = 3,
-  config = { extra = { sell_penalty = 1, distorted_sell = 0 } },
   loc_vars = function(self, info_queue, card)
-    local last = G.GAME.Sculio_last_joker_sold
-    local name = localize('k_none')
-    if last then
-      name = localize { type = 'name_text', key = G.P_CENTERS[last].key, set = G.P_CENTERS[last].set }
-    end
+    local count = #Sculio.mercy_pool()
     if Sculio.distorted() then
-      return { vars = { name }, key = Sculio.distorted_key(self) }
+      local numerator, denominator = SMODS.get_probability_vars(card, 1, 3, 'sculio_mercy_perishable')
+      return { vars = { count, numerator, denominator }, key = Sculio.distorted_key(self) }
     end
-    local penalty = '-$' .. self.config.extra.sell_penalty
-    return { vars = { name, localize('Sculio_perishable_suffix'), penalty } }
+    return { vars = { count } }
   end,
   can_use = function(self, card)
-    return G.GAME.Sculio_last_joker_sold ~= nil
+    return #Sculio.mercy_pool() > 0
   end,
   use = function(self, card, area, copier)
     Sculio.track_inverted_use(card)
-    local last_joker = G.GAME.Sculio_last_joker_sold
-    local extra = self.config.extra
+    local pool = Sculio.mercy_pool()
+    local key = pseudorandom_element(pool, pseudoseed('sculio_mercy'))
+    for i = #pool, 1, -1 do
+      if pool[i] == key then table.remove(pool, i) end
+    end
     local distorted = Sculio.distorted()
+    local perishable = not (distorted and SMODS.pseudorandom_probability(
+      card, 'sculio_mercy_perishable', 1, 3, 'sculio_mercy_perishable'))
     G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.4, func = function()
       play_sound('timpani')
       local new_card = SMODS.create_card({
         set = 'Joker',
         area = G.jokers,
-        key = last_joker,
+        key = key,
         key_append = 'sculio_mercy',
         no_edition = true,
       })
       new_card:add_to_deck()
       G.jokers:emplace(new_card)
       new_card:set_edition({ negative = true }, true)
-      if not distorted and SMODS.Stickers.perishable and SMODS.Stickers.perishable.apply then
+      if perishable and SMODS.Stickers.perishable and SMODS.Stickers.perishable.apply then
         SMODS.Stickers.perishable:apply(new_card, true)
       end
-      new_card.sell_cost = distorted and extra.distorted_sell or -extra.sell_penalty
+      new_card.ability.extra_value = (new_card.ability.extra_value or 0) - new_card.sell_cost + 1
+      new_card:set_cost()
       card:juice_up(0.3, 0.5)
       return true
     end }))
