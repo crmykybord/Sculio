@@ -1341,10 +1341,9 @@ return {
       c_Sculio_quincunx = {
         name = 'Quincunce',
         text = {
-          'Agrega un {C:attention}Sello{} y una',
-          '{C:dark_edition}Edición{} al azar a',
-          '{C:attention}#1#{} cartas al azar de tu mano;',
-          'destruye un {C:attention}Comodín{} al azar',
+          'Otorga un {C:attention}Sello{} y una {C:dark_edition}Edición{}',
+          'a {C:attention}#1#{} cartas al azar',
+          'de tu mano; {C:red}destruye{} un {C:attention}Comodín{} al azar',
         },
       },
       c_Sculio_antumbra = {
