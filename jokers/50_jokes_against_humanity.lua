@@ -8,6 +8,26 @@ local function pick_two_distinct(list)
   return list[a], list[b]
 end
 
+local function can_be_victim(card, target)
+  return target and target ~= card and not target.gone and not target.REMOVED and not target.debuff
+    and target.config and target.config.center
+    and target.config.center.key ~= card.config.center.key
+end
+
+local function debuff_source(card)
+  -- Keep each copy's cleanup from removing another copy's debuff.
+  return 'sculio_jokes_against_humanity_' .. tostring(card.sort_id)
+end
+
+local function clear_victims(card)
+  for _, target in ipairs(card.ability.extra.debuffed_jokers or {}) do
+    if target and target.ability then
+      SMODS.debuff_card(target, false, debuff_source(card))
+    end
+  end
+  card.ability.extra.debuffed_jokers = {}
+end
+
 SMODS.Joker {
   key = 'jokes_against_humanity',
   attributes = { 'xmult', 'chance', 'joker' },
@@ -27,62 +47,43 @@ SMODS.Joker {
     return { vars = { card.ability.extra.x_mult, n, d } }
   end,
   remove_from_deck = function(self, card, from_debuff)
-    Sculio.undebuff_list(card.ability.extra.debuffed_jokers)
-    card.ability.extra.debuffed_jokers = {}
-    card.ability.extra.picked_a = nil
-    card.ability.extra.picked_b = nil
+    clear_victims(card)
   end,
   calculate = function(self, card, context)
-    if context.before and not context.blueprint then
-      Sculio.undebuff_list(card.ability.extra.debuffed_jokers)
-      card.ability.extra.debuffed_jokers = {}
-
-      card.ability.extra.picked_a = nil
-      card.ability.extra.picked_b = nil
+    if context.press_play and not context.blueprint then
+      clear_victims(card)
 
       local available = {}
       for _, j in ipairs(G.jokers.cards) do
-        if j ~= card and not j.gone and j.config and j.config.center
-            and j.config.center.key ~= 'j_Sculio_jokes_against_humanity' then
+        if can_be_victim(card, j) then
           table.insert(available, j)
         end
       end
       local a, b = pick_two_distinct(available)
 
       for _, target in ipairs({ a, b }) do
-        if target and SMODS.pseudorandom_probability(card, 'jokes_against_humanity', 1, card.ability.extra.odds, 'jokes_against_humanity') then
-          target:set_debuff(true)
-          table.insert(card.ability.extra.debuffed_jokers, target)
-        end
-      end
-
-      card.ability.extra.picked_a = a
-      card.ability.extra.picked_b = b
-      local function is_my_pick(c)
-        return c and not c.gone and (c == card.ability.extra.picked_a or c == card.ability.extra.picked_b)
-      end
-      for _, target in ipairs({ a, b }) do
-        if target then
-          target:juice_up()
-          if not target.Sculio_jokes_shaking then
-            target.Sculio_jokes_shaking = true
-            juice_card_until(target, function(cc)
-              local still = is_my_pick(cc)
-              if not still then cc.Sculio_jokes_shaking = nil end
-              return still
-            end, nil, 0.75)
+        if can_be_victim(card, target)
+            and SMODS.pseudorandom_probability(card, 'jokes_against_humanity', 1, card.ability.extra.odds, 'jokes_against_humanity') then
+          SMODS.debuff_card(target, true, debuff_source(card))
+          if target.debuff then
+            table.insert(card.ability.extra.debuffed_jokers, target)
+            local victim = target
+            G.E_MANAGER:add_event(Event({
+              trigger = 'immediate',
+              func = function()
+                if not victim.REMOVED and not victim.gone then victim:juice_up(0.3, 0.3) end
+                return true
+              end
+            }))
           end
         end
       end
     end
 
     if context.final_scoring_step and not context.blueprint then
-      card.ability.extra.picked_a = nil
-      card.ability.extra.picked_b = nil
       G.E_MANAGER:add_event(Event({
         func = function()
-          Sculio.undebuff_list(card.ability.extra.debuffed_jokers)
-          card.ability.extra.debuffed_jokers = {}
+          clear_victims(card)
           return true
         end
       }))
