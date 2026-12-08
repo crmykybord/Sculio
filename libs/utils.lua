@@ -98,7 +98,6 @@ function Sculio:calculate(context)
   if context.using_consumeable and context.consumeable and context.consumeable.ability
       and context.consumeable.ability.set == 'inverted_tarot_sculio' then
     G.GAME.Sculio_last_inverted = context.consumeable.config.center_key
-    if sendDebugMessage then sendDebugMessage('Sculio: recorded last inverted = ' .. tostring(context.consumeable.config.center_key), 'SCULIO') end
   end
 
   if context.press_play and G.hand and G.hand.highlighted then
