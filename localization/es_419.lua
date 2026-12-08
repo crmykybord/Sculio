@@ -371,8 +371,8 @@ return {
         text = {
           'Las {C:attention}Cartas de Piedra{}',
           'anotadas ganan {C:chips}+#3#{} fichas',
-          'y tienen una prob.',
-          'de {C:green}#1# en #2#{} de {C:attention}destruirse{}',
+          'y tienen una prob. de',
+          '{C:green}#1# en #2#{} de {C:red}destruirse{}',
         },
       }, 
       -- 30. Prescription
