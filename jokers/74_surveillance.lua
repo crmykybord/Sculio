@@ -3,7 +3,7 @@ SMODS.Joker {
   attributes = { 'mult', 'face', 'scaling' },
   eternal_compat = true,
   blueprint_compat = true,
-  perishable_compat = true,
+  perishable_compat = false,
   rental_compat = true,
   config = { extra = { mult = 0, mult_gain = 1 } },
   unlocked = true,
