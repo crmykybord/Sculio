@@ -5,7 +5,7 @@ SMODS.Joker {
   blueprint_compat = true,
   perishable_compat = true,
   rental_compat = true,
-  config = { extra = { chips = 0, gain = 6 } },
+  config = { extra = { chips = 0, gain = 5 } },
   unlocked = true,
   discovered = false,
   rarity = 1, -- Common
@@ -20,10 +20,7 @@ SMODS.Joker {
     if context.individual and context.cardarea == G.play and context.other_card
         and SMODS.has_enhancement(context.other_card, 'm_Sculio_profane') and not context.blueprint then
       card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.gain
-      return {
-        extra = { message = localize { type = 'variable', key = 'a_chips', vars = { card.ability.extra.gain } }, colour = G.C.CHIPS, focus = card },
-        card = card,
-      }
+      return { extra = { message = localize { type = 'variable', key = 'a_chips', vars = { card.ability.extra.gain } }, colour = G.C.CHIPS, focus = card }, card = card, }
     end
     if context.joker_main and card.ability.extra.chips > 0 then
       return { chips = card.ability.extra.chips }
