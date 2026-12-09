@@ -1,16 +1,3 @@
-local function spawn_common_virus_joker(forced_edition)
-  local new_joker = SMODS.create_card({
-    set = 'Joker',
-    rarity = 'Common',
-    major = false,
-    no_soul = true,
-  })
-  local edition = forced_edition or (pseudorandom('computer_virus_edition') < 0.5 and 'e_negative' or 'e_polychrome')
-  new_joker:set_edition(edition, true)
-  new_joker.no_sell_value = true
-  G.jokers:emplace(new_joker)
-end
-
 SMODS.Joker {
   key = 'computer_virus',
   attributes = { 'boss_blind', 'destruction' },
@@ -25,6 +12,18 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 7, y = 5 },
   cost = 8,
+  spawn_common_virus_joker = function(self, card, forced_edition)
+    local new_joker = SMODS.create_card({
+      set = 'Joker',
+      rarity = 'Common',
+      major = false,
+      no_soul = true,
+    })
+    local edition = forced_edition or (pseudorandom('computer_virus_edition') < 0.5 and 'e_negative' or 'e_polychrome')
+    new_joker:set_edition(edition, true)
+    new_joker.no_sell_value = true
+    G.jokers:emplace(new_joker)
+  end,
   loc_vars = function(self, info_queue, card)
     return { vars = {} }
   end,
@@ -38,7 +37,7 @@ SMODS.Joker {
         end
       end
       if not first_copy then
-        spawn_common_virus_joker('e_negative')
+        self:spawn_common_virus_joker(card, 'e_negative')
         return
       end
       if G.jokers.cards[#G.jokers.cards] == card then return end
@@ -60,7 +59,7 @@ SMODS.Joker {
       G.jokers:remove_card(rightmost)
       rightmost:remove()
 
-      spawn_common_virus_joker()
+      self:spawn_common_virus_joker(card)
     end
   end
 }

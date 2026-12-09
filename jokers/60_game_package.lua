@@ -5,7 +5,7 @@ SMODS.Joker {
   blueprint_compat = true,
   perishable_compat = true,
   rental_compat = true,
-  config = { extra = { x_mult_mod = 0.5, x_mult = 0 } },
+  config = { extra = { x_mult_mod = 0.5, base_x_mult = 1 } },
   unlocked = true,
   discovered = false,
   rarity = 3,
@@ -19,7 +19,7 @@ SMODS.Joker {
   calculate = function(self, card, context)
     if context.before then
       -- base X1: with 1 played card it must stay at 1 (no penalty), it grows from there
-      card.ability.extra.x_mult = 1 + #(context.full_hand or {})
+      card.ability.extra.x_mult = card.ability.extra.base_x_mult + #(context.full_hand or {})
     end
     if context.end_of_round then return nil end
     if context.individual and context.cardarea == G.hand and context.other_card then

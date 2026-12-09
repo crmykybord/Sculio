@@ -1,28 +1,3 @@
-local LADDER = { '10', '9', '8', '7', '6', '5', '4', '3', '2', 'Ace' }
-local RARITIES = { 'Common', 'Uncommon', 'Rare' }
-
-local REWARD_KEYS = {
-  Common = 'k_Sculio_top_10_common',
-  Uncommon = 'k_Sculio_top_10_uncommon',
-  Rare = 'k_Sculio_top_10_rare',
-}
-local NEGATIVE_REWARD = 'k_Sculio_top_10_negative'
-
-local function rung(card)
-  local extra = card.ability.extra
-  local step = ((extra.step or 0) % #LADDER) + 1
-  local rarity_index = math.min(math.ceil(step / extra.rarity_per_rank), #RARITIES)
-  local rarity = RARITIES[rarity_index]
-  local negative = step == #LADDER
-  return step, LADDER[step], negative, rarity,
-    (negative and NEGATIVE_REWARD or REWARD_KEYS[rarity]), rarity_index
-end
-
-local function rank_name(rank)
-  local ranks = G.localization and G.localization.misc and G.localization.misc.ranks
-  return (ranks and ranks[rank]) or rank
-end
-
 SMODS.Joker {
   key = 'top_10_joker',
   attributes = { 'rank', 'joker', 'generation', 'rarity' },
@@ -37,13 +12,34 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 0, y = 9 },
   cost = 7,
+  LADDER = { '10', '9', '8', '7', '6', '5', '4', '3', '2', 'Ace' },
+  RARITIES = { 'Common', 'Uncommon', 'Rare' },
+  REWARD_KEYS = {
+    Common = 'k_Sculio_top_10_common',
+    Uncommon = 'k_Sculio_top_10_uncommon',
+    Rare = 'k_Sculio_top_10_rare',
+  },
+  NEGATIVE_REWARD = 'k_Sculio_top_10_negative',
+  rung = function(self, card)
+    local extra = card.ability.extra
+    local step = ((extra.step or 0) % #self.LADDER) + 1
+    local rarity_index = math.min(math.ceil(step / extra.rarity_per_rank), #self.RARITIES)
+    local rarity = self.RARITIES[rarity_index]
+    local negative = step == #self.LADDER
+    return step, self.LADDER[step], negative, rarity,
+      (negative and self.NEGATIVE_REWARD or self.REWARD_KEYS[rarity]), rarity_index
+  end,
+  rank_name = function(self, rank)
+    local ranks = G.localization and G.localization.misc and G.localization.misc.ranks
+    return (ranks and ranks[rank]) or rank
+  end,
   loc_vars = function(self, info_queue, card)
-    local step, rank, _, _, reward_key, rarity_index = rung(card)
+    local step, rank, _, _, reward_key, rarity_index = self:rung(card)
     return { vars = {
-      rank_name(rank),
+      self:rank_name(rank),
       localize(reward_key),
       step,
-      #LADDER,
+      #self.LADDER,
       colours = { G.C.RARITY[rarity_index] },
     } }
   end,
@@ -56,10 +52,9 @@ SMODS.Joker {
     end
 
     if not context.after or not context.full_hand then return end
-    if not G.GAME.current_round or G.GAME.current_round.hands_played ~= 0 then return end
 
     local extra = card.ability.extra
-    local step, rank, negative, rarity = rung(card)
+    local step, rank, negative, rarity = self:rung(card)
     local found = false
     for _, played in ipairs(context.full_hand) do
       if not SMODS.has_no_rank(played) and played.base.value == rank then

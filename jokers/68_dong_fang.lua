@@ -21,10 +21,7 @@ SMODS.Joker {
         and not context.other_card.debuff
         and SMODS.has_enhancement(context.other_card, 'm_Sculio_wandering') then
       card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.gain
-      return {
-        extra = { message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.gain } }, colour = G.C.MULT, focus = card },
-        card = card
-      }
+      return { extra = { message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.gain } }, colour = G.C.MULT, focus = card }, card = card }
     end
     if context.joker_main and card.ability.extra.mult > 0 then
       return { mult = card.ability.extra.mult }

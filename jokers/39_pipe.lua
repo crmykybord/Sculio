@@ -40,12 +40,8 @@ SMODS.Joker {
         juice_card_until(card, eval, true)
       end
 
-      return {
-        message = (not now_active) and (card.ability.extra.rounds_elapsed .. '/' .. card.ability.extra.rounds_until_active) or localize('k_active_ex'),
-        colour = G.C.FILTER
-      }
+      return { message = (not now_active) and (card.ability.extra.rounds_elapsed .. '/' .. card.ability.extra.rounds_until_active) or localize('k_active_ex'), colour = G.C.FILTER }
     end
-
     if context.selling_self and card.ability.extra.rounds_elapsed >= card.ability.extra.rounds_until_active and not context.blueprint then
       -- Based on Ectoplasm.
       local eligible_jokers = {}
@@ -54,9 +50,7 @@ SMODS.Joker {
           table.insert(eligible_jokers, v)
         end
       end
-
       local eligible_card = pseudorandom_element(eligible_jokers, pseudoseed('pipe'))
-
       if eligible_card then
         eligible_card:set_edition({negative = true}, true)
       end

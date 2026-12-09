@@ -59,9 +59,9 @@ SMODS.Joker {
               }))
             end
           },
-colour = G.C.SECONDARY_SET.Tarot,
-card = card
-}
+          colour = G.C.SECONDARY_SET.Tarot,
+          card = card
+        }
       end
     end
   end

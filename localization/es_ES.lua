@@ -371,8 +371,8 @@ return {
         text = {
           'Las {C:attention}Cartas de Piedra{}',
           'anotadas ganan {C:chips}+#3#{} fichas',
-          'y tienen una prob.',
-          'de {C:green}#1# en #2#{} de {C:attention}destruirse{}',
+          'y tienen una prob. de',
+          '{C:green}#1# en #2#{} de {C:red}destruirse{}',
         },
       }, 
       -- 30. Prescription
@@ -1341,10 +1341,9 @@ return {
       c_Sculio_quincunx = {
         name = 'Quincunce',
         text = {
-          'Agrega un {C:attention}Sello{} y una',
-          '{C:dark_edition}Edición{} al azar a',
-          '{C:attention}#1#{} cartas al azar de tu mano;',
-          'destruye un {C:attention}Comodín{} al azar',
+          'Otorga un {C:attention}Sello{} y una {C:dark_edition}Edición{}',
+          'a {C:attention}#1#{} cartas al azar',
+          'de tu mano; {C:red}destruye{} un {C:attention}Comodín{} al azar',
         },
       },
       c_Sculio_antumbra = {
@@ -1546,8 +1545,8 @@ return {
         name = 'El Colapso',
         text = {
           'Por cada {C:diamonds}10 Diamantes{} en tu baraja,',
-          'otorga una {C:dark_edition}Edición{}',
-          "al azar a una carta en mano",
+          'otorga una {C:dark_edition}Edición{} al azar',
+          "a una carta en mano",
           '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){}',
         },
       },
@@ -1556,8 +1555,8 @@ return {
         text = {
           {
           'Por cada {C:diamonds}5 Diamantes{} en tu baraja,',
-          'otorga una {C:dark_edition}Edición{}',
-          "al azar a una carta en mano",
+          'otorga una {C:dark_edition}Edición{} al azar',
+          "a una carta en mano",
           '{C:inactive}(Actualmente: {C:dark_edition}+#1#{C:inactive} Ediciones){}',
           },
           {
@@ -1601,8 +1600,9 @@ return {
       c_Sculio_cave = {
         name = 'La Cueva',
         text = {
-          'Por cada {C:spades}10 Espadas{} en tu Baraja,',
-          'las cartas en mano obtienen {C:chips}+#3# Fichas{}',
+          'Por cada {C:spades}10 Espadas{} en tu',
+          'baraja, las cartas en mano',
+          "obtienen {C:chips}+#3# Fichas{}",
           '{C:inactive}(Actualmente: {C:blue}+#2#{C:inactive} Fichas){}',
         },
       },

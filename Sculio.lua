@@ -19,7 +19,7 @@ init_localization = function()
 end
 
 SMODS.current_mod.optional_features = function()
-  return { post_trigger = true, retrigger_joker = true, quantum_enhancements = true, object_weights = true }
+  return { post_trigger = true, retrigger_joker = true, object_weights = true }
 end
 
 assert(SMODS.load_file('libs/utils.lua'))()

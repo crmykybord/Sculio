@@ -25,9 +25,6 @@ local function count_wilds()
   return count
 end
 
--- One roll for the whole deck: every Wild Card copies the same Enhancement.
--- Keyed off the joker's own ability, not the deck, so all copies stay in sync
--- without any per-card state to rebuild.
 local function mimic_key(card)
   local extra = card.ability.extra
   if not extra.mimic then
@@ -68,10 +65,15 @@ SMODS.Joker {
     if context.setting_blind then
       card.ability.extra.mimic = nil
       mimic_key(card)
-    elseif context.check_enhancement and context.other_card
+    elseif context.individual and context.cardarea == G.play and context.other_card
         and context.other_card.config.center_key == 'm_wild' then
       local mimic = mimic_key(card)
-      if mimic then return { [mimic] = true } end
+      local center = mimic and G.P_CENTERS[mimic]
+      if center and type(center.calculate) == 'function' then
+        local scoring_context = copy_table(context)
+        scoring_context.main_scoring = true
+        return center:calculate(context.other_card, scoring_context)
+      end
     end
   end,
   in_pool = function(self)

@@ -371,8 +371,8 @@ return {
         text = {
           'Las {C:attention}Cartas de Piedra{}',
           'anotadas ganan {C:chips}+#3#{} fichas',
-          'y tienen una prob.',
-          'de {C:green}#1# en #2#{} de {C:attention}destruirse{}',
+          'y tienen una prob. de',
+          '{C:green}#1# en #2#{} de {C:red}destruirse{}',
         },
       }, 
       -- 30. Prescription
@@ -1341,10 +1341,9 @@ return {
       c_Sculio_quincunx = {
         name = 'Quincunce',
         text = {
-          'Agrega un {C:attention}Sello{} y una',
-          '{C:dark_edition}Edición{} al azar a',
-          '{C:attention}#1#{} cartas al azar de tu mano;',
-          'destruye un {C:attention}Comodín{} al azar',
+          'Otorga un {C:attention}Sello{} y una {C:dark_edition}Edición{}',
+          'a {C:attention}#1#{} cartas al azar',
+          'de tu mano; {C:red}destruye{} un {C:attention}Comodín{} al azar',
         },
       },
       c_Sculio_antumbra = {
