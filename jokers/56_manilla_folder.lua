@@ -24,6 +24,15 @@ SMODS.Joker {
   perishable_compat = true,
   rental_compat = true,
   config = { extra = {} },
+  in_pool = function(self)
+    if not (G.GAME and G.GAME.hands) then return false end
+    for hand_name, hand in pairs(G.GAME.hands) do
+      if not STANDARD_HANDS[hand_name] and hand.played and hand.played > 0 then
+        return true
+      end
+    end
+    return false
+  end,
   unlocked = true,
   discovered = false,
   rarity = 3,
