@@ -25,9 +25,6 @@ local function count_wilds()
   return count
 end
 
--- One roll for the whole deck: every Wild Card copies the same Enhancement.
--- Keyed off the joker's own ability, not the deck, so all copies stay in sync
--- without any per-card state to rebuild.
 local function mimic_key(card)
   local extra = card.ability.extra
   if not extra.mimic then
