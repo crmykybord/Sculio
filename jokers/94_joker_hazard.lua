@@ -42,10 +42,7 @@ SMODS.Joker {
           if card.ability.extra.hand_size_bonus < card.ability.extra.max then
             card.ability.extra.hand_size_bonus = card.ability.extra.hand_size_bonus + card.ability.extra.gain
             G.hand:change_size(card.ability.extra.gain)
-            return {
-              message = localize { type = 'variable', key = 'a_handsize', vars = { card.ability.extra.gain } },
-              colour = G.C.BLUE,
-            }
+            return { message = localize { type = 'variable', key = 'a_handsize', vars = { card.ability.extra.gain } }, colour = G.C.BLUE, }
           end
           return { message = localize('k_eaten_ex'), colour = G.C.MULT }
         end
