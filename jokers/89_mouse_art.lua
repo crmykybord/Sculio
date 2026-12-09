@@ -65,10 +65,15 @@ SMODS.Joker {
     if context.setting_blind then
       card.ability.extra.mimic = nil
       mimic_key(card)
-    elseif context.check_enhancement and context.other_card
+    elseif context.individual and context.cardarea == G.play and context.other_card
         and context.other_card.config.center_key == 'm_wild' then
       local mimic = mimic_key(card)
-      if mimic then return { [mimic] = true } end
+      local center = mimic and G.P_CENTERS[mimic]
+      if center and type(center.calculate) == 'function' then
+        local scoring_context = copy_table(context)
+        scoring_context.main_scoring = true
+        return center:calculate(context.other_card, scoring_context)
+      end
     end
   end,
   in_pool = function(self)
