@@ -12,6 +12,12 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 3, y = 9 },
   cost = 5,
+  in_pool = function(self)
+    for _, c in ipairs(G.playing_cards or {}) do
+      if SMODS.has_enhancement(c, 'm_lucky') then return true end
+    end
+    return false
+  end,
   loc_vars = function(self, info_queue, card)
     return { vars = { card.ability.extra.odds } }
   end,
