@@ -5,7 +5,7 @@ SMODS.Joker {
   blueprint_compat = true,
   perishable_compat = true,
   rental_compat = true,
-  config = { extra = { xmult_per_card = 0.1 } },
+  config = { extra = { xmult_per_card = 0.1, base_mult = 1 } },
   unlocked = true,
   discovered = false,
   rarity = 3, -- Rare
@@ -20,7 +20,7 @@ SMODS.Joker {
         rubberhose_tally = rubberhose_tally + 1
       end
     end
-    local xmult = math.floor((1 + rubberhose_tally * card.ability.extra.xmult_per_card) * 100 + 0.5) / 100
+    local xmult = math.floor((card.ability.extra.base_mult + rubberhose_tally * card.ability.extra.xmult_per_card) * 100 + 0.5) / 100
     return { vars = { card.ability.extra.xmult_per_card, xmult } }
   end,
   calculate = function(self, card, context)
@@ -32,7 +32,7 @@ SMODS.Joker {
           rubberhose_tally = rubberhose_tally + 1
         end
       end
-      return { xmult = math.floor((1 + rubberhose_tally * card.ability.extra.xmult_per_card) * 100 + 0.5) / 100 }
+      return { xmult = math.floor((card.ability.extra.base_mult + rubberhose_tally * card.ability.extra.xmult_per_card) * 100 + 0.5) / 100 }
     end
   end
 }
