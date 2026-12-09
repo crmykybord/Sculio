@@ -11,7 +11,7 @@ SMODS.Joker {
   rarity = 3, -- Rare
   atlas = 'Sculio',
   pos = { x = 9, y = 9 },
-  cost = 4,
+  cost = 8,
   loc_vars = function(self, info_queue, card)
     local rubberhose_tally = 0
     for _, playing_card in pairs(G.playing_cards or {}) do
