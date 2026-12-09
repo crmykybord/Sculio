@@ -1,10 +1,3 @@
-local SUIT_INVERTED = {
-  Hearts    = 'c_Sculio_twilight',
-  Diamonds  = 'c_Sculio_collapse',
-  Clubs     = 'c_Sculio_eclipse',
-  Spades    = 'c_Sculio_cave',
-}
-
 SMODS.Joker {
   key = 'evidence_board',
   attributes = { 'generation', 'consumables', 'tarot' },
@@ -19,6 +12,12 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 0, y = 8 },
   cost = 7,
+  SUIT_INVERTED = {
+    Hearts    = 'c_Sculio_twilight',
+    Diamonds  = 'c_Sculio_collapse',
+    Clubs     = 'c_Sculio_eclipse',
+    Spades    = 'c_Sculio_cave',
+  },
   calculate = function(self, card, context)
     if context.setting_blind then
       G.GAME.Sculio_evidence_created = nil
@@ -32,7 +31,7 @@ SMODS.Joker {
       if not c.debuff and SMODS.has_no_suit(c) then return end
       local suit = c.base and c.base.suit
       if suit then
-        local inverted = SUIT_INVERTED[suit]
+        local inverted = self.SUIT_INVERTED[suit]
         if inverted and G.P_CENTERS[inverted]
             and G.consumeables.config.card_limit > #G.consumeables.cards then
           G.GAME.Sculio_evidence_created = true
