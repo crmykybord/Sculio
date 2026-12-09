@@ -1,13 +1,11 @@
-local EDITIONS = { 'foil', 'holo', 'polychrome' }
-
 SMODS.Joker {
   key = 'walk_of_fame',
   attributes = { 'editions' },
   eternal_compat = true,
-  blueprint_compat = false,
+  blueprint_compat = true,
   perishable_compat = true,
   rental_compat = true,
-  config = {},
+  config = { extra = { editions = { 'foil', 'holo', 'polychrome' } } },
   unlocked = true,
   discovered = false,
   rarity = 2, -- Uncommon
@@ -23,8 +21,9 @@ SMODS.Joker {
       end
       -- All Jokers have edition
       if #pool == 0 then return end
+      local editions = card.ability.extra.editions
       local target = pool[math.floor(pseudoseed('Sculio_walk_of_fame') * #pool) + 1]
-      local edition = EDITIONS[math.floor(pseudoseed('Sculio_walk_of_fame_edition') * #EDITIONS) + 1]
+      local edition = editions[math.floor(pseudoseed('Sculio_walk_of_fame_edition') * #editions) + 1]
       G.E_MANAGER:add_event(Event({
         func = function()
           target:set_edition({ [edition] = true }, true)
