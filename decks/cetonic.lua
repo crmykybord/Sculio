@@ -13,6 +13,6 @@ SMODS.Back {
       G.GAME.banned_keys[key] = true
     end
     G.GAME.used_vouchers['v_Sculio_inverted_merchant'] = true
-    G.GAME.inverted_rate = 4 * G.P_CENTERS.v_Sculio_inverted_merchant.config.extra
+    G.GAME.inverted_rate = 4
   end,
 }
