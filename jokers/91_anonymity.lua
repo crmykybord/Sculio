@@ -1,5 +1,4 @@
 local FACE_DOWN = 'Sculio_anonymity_face_down'
-
 SMODS.Joker {
   key = 'anonymity',
   attributes = { 'mult', 'scaling', 'face' },
@@ -29,7 +28,6 @@ SMODS.Joker {
         context.other_card.ability[FACE_DOWN] = true
       end
     end
-
     if context.before and (context.scoring_hand or context.full_hand) then
       local hand = context.scoring_hand or context.full_hand
       local face_count = 0
@@ -38,13 +36,9 @@ SMODS.Joker {
       end
       if face_count > 0 then
         card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.gain * face_count
-        return {
-          message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.gain * face_count } },
-          colour = G.C.MULT,
-        }
+        return { message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.gain * face_count } }, colour = G.C.MULT, }
       end
     end
-
     if context.joker_main and card.ability.extra.mult > 0 then
       return { mult = card.ability.extra.mult }
     end
