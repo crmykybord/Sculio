@@ -40,10 +40,7 @@ SMODS.Joker {
 
     if context.individual and context.cardarea == G.play and context.other_card then
       if not context.other_card.debuff and context.other_card:is_face() then
-        return {
-          xmult = card.ability.extra.x_mult_bonus,
-          card = card
-        }
+        return { xmult = card.ability.extra.x_mult_bonus, card = card }
       end
     end
   end

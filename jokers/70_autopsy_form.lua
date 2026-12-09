@@ -25,18 +25,12 @@ SMODS.Joker {
       end
       if gained > 0 then
         card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.gain * gained
-        return {
-          extra = { message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.gain * gained } }, colour = G.C.MULT, focus = card },
-          card = card
-        }
+        return { extra = { message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.gain * gained } }, colour = G.C.MULT, focus = card }, card = card }
       end
     end
     if context.after and not context.blueprint and card.ability.extra.mult > 0 then
       card.ability.extra.mult = math.max(0, card.ability.extra.mult - card.ability.extra.drain)
-      return {
-        extra = { message = localize { type = 'variable', key = 'a_mult_minus', vars = { card.ability.extra.drain } }, colour = G.C.MULT, focus = card },
-        card = card
-      }
+      return { extra = { message = localize { type = 'variable', key = 'a_mult_minus', vars = { card.ability.extra.drain } }, colour = G.C.MULT, focus = card }, card = card }
     end
     if context.joker_main and card.ability.extra.mult > 0 then
       return { mult = card.ability.extra.mult }
