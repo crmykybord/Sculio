@@ -1,4 +1,3 @@
-local FACE_DOWN = 'Sculio_anonymity_face_down'
 SMODS.Joker {
   key = 'anonymity',
   attributes = { 'mult', 'scaling', 'face' },
@@ -17,6 +16,7 @@ SMODS.Joker {
     return { vars = { card.ability.extra.gain, card.ability.extra.mult } }
   end,
   calculate = function(self, card, context)
+    local FACE_DOWN = 'Sculio_anonymity_face_down'
     if context.stay_flipped and context.other_card and context.other_card.ability then
       if context.to_area == G.hand then
         if context.other_card:is_face() then
