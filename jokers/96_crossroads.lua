@@ -1,6 +1,6 @@
 SMODS.Joker {
   key = 'crossroads',
-  attributes = {},
+  attributes = { 'consumables', 'joker', 'generation' },
   eternal_compat = true,
   blueprint_compat = true,
   perishable_compat = true,
