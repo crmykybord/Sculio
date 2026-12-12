@@ -1,4 +1,4 @@
-return {
+﻿return {
   descriptions = {
     Mod = {
       Sculio = {
@@ -7,7 +7,7 @@ return {
           'Un Mod Vanilla que busca agregar',
           'contenido nuevo a Balatro que se sienta',
           'como el original',
-          '90 Comodines, 18 Tarots Invertidos, 7 Mejoras,',
+          '108 Comodines, 18 Tarots Invertidos, 7 Mejoras,',
           "1 sello y 4 Barajas",
           ' ',
           '{C:attention}Créditos:{}',
@@ -96,9 +96,9 @@ return {
       },
     },
     Joker = {
-      -- 1. Schrödinger's Joker
+      -- 1. SchrÃ¶dinger's Joker
       j_Sculio_schrodinger = { 
-        name = '{s:0.8}Comodín de Schrödinger{}',
+        name = '{s:0.8}ComodÃ­n de SchrÃ¶dinger{}',
         text = {
           'Prob. de {C:green}#1# en #2#{} de',
           'otorgar {X:mult,C:white}X#3#{} Multi'
@@ -108,7 +108,7 @@ return {
       j_Sculio_impossible_stairs = { 
         name = 'Escaleras Imposibles',
         text = {
-          'Este comodín gana entre {C:mult}+#3#{}',
+          'Este comodÃ­n gana entre {C:mult}+#3#{}',
           'y {C:mult}#2#{} Multi por mano jugada.',
           'Se {C:red}destruye{} si el Multi llega a {C:mult}+#4#{}',
           '{C:inactive}(Actualmente {C:mult}+#1#{}{C:inactive} Multi)'
@@ -1042,8 +1042,137 @@ return {
           '{C:inactive,s:0.8}(Actualmente {C:chips,s:0.8}+#1#{}{C:inactive,s:0.8} Fichas, {C:mult,s:0.8}+#2#{}{C:inactive,s:0.8} Multi, {X:mult,C:white,s:0.8}X#3#{}{C:inactive,s:0.8} Multi y {X:chips,C:white,s:0.8}X#4#{}{C:inactive,s:0.8} Fichas)',
         }
       },
+      -- 101. Cuprite
+      j_Sculio_cuprite = {
+        name = 'Cuprita',
+        text = {
+          'Obtiene {X:mult,C:white}X#1#{} Multi',
+          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Corazones{} sacados',
+          '{C:inactive}(Actualmente {X:mult,C:white}X#2#{}{C:inactive} Multi)'
+        }
+      },
+      -- 102. Stibnite
+      j_Sculio_stibnite = {
+        name = 'Estibina',
+        text = {
+          'Obtiene {C:chips}+#1#{} Fichas por cada',
+          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:spades}Espadas{} sacadas',
+          '{C:inactive}(Actualmente +#2# Fichas)'
+        }
+      },
+      -- 103. Malachite
+      j_Sculio_malachite = {
+        name = 'Malaquita',
+        text = {
+          'Obtiene {C:mult}+#1#{} Multi',
+          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Tréboles{} sacados',
+          '{C:inactive}(Actualmente +#2# Multi)'
+        }
+      },
+      -- 104. Bismuth
+      j_Sculio_bismuth = {
+        name = 'Bismuto',
+        text = {
+          'Obtiene {C:money}+#1#{} de valor de venta',
+          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:diamonds}Diamantes{} sacados'
+        }
+      },
+      -- 105. Ambulance Chaser
+      j_Sculio_ambulance_chaser = {
+        name = 'Cazador de Ambulancias',
+        text = { 'Sin efecto' }
+      },
+      -- 106. Roll Call
+      j_Sculio_roll_call = {
+        name = 'Pase de Lista',
+        text = { 'Sin efecto' }
+      },
+      -- 107. Psychosis
+      j_Sculio_psychosis = {
+        name = 'Psicosis',
+        text = { 'Sin efecto' }
+      },
+      -- 108. Anti-Piracy
+      j_Sculio_anti_piracy = {
+        name = 'Anti-Piratería',
+        text = { 'Sin efecto' }
+      },
+      -- 109. Keeper
+      j_Sculio_keeper = {
+        name = 'Guardián',
+        text = { 'Sin efecto' }
+      },
+      -- 110. Sugary Cereal
+      j_Sculio_sugary_cereal = {
+        name = 'Cereal Azucarado',
+        text = { 'Sin efecto' }
+      },
+      -- 111. Cheque
+      j_Sculio_cheque = {
+        name = 'Cheque',
+        text = { 'Sin efecto' }
+      },
+      -- 112. Shop Sign
+      j_Sculio_shop_sign_a = {
+        name = 'Letrero de Tienda',
+        text = {
+          'Tienda abierta: cartas anotadas',
+          '+{C:money}$3{} cada una',
+          'Cambia con cada mano'
+        }
+      },
+      j_Sculio_shop_sign_b = {
+        name = 'Letrero de Tienda',
+        text = {
+          'Tienda cerrada:',
+          '{X:mult,C:white}X0.75{} Multi',
+          'Cambia con cada mano'
+        }
+      },
+      -- 113. Bermuda Triangle
+      j_Sculio_bermuda_triangle = {
+        name = 'Triángulo de las Bermudas',
+        text = {
+          'Cualquier grupo de {C:attention}3 cartas{} cuenta',
+          'como una {C:attention}tercia{} y todas anotan'
+        }
+      },
+      -- 114. Petrified Clover
+      j_Sculio_petrified_clover = {
+        name = 'Trébol Petrificado',
+        text = { 'Sin efecto' }
+      },
+      -- 115. Brass Knuckles
+      j_Sculio_brass_knuckles = {
+        name = 'Puños de Latón',
+        text = {
+          '{C:mult}+#1#{} Multi por cada',
+          'mano restante esta ronda',
+          '{C:inactive}(Actualmente {C:mult}+#2#{} Multi)'
+        }
+      },
+      -- 116. Fake ID
+      j_Sculio_fake_id = {
+        name = 'Identificación Falsa',
+        text = { 'Sin efecto' }
+      },
+      -- 117. Dissimulation
+      j_Sculio_dissimulation = {
+        name = 'Disimulación',
+        text = { 'Sin efecto' }
+      },
+      -- 118. Makeshift Explosive
+      j_Sculio_makeshift_explosive = {
+        name = 'Explosivo Improvisado',
+        text = {
+          '{X:mult,C:white}X3{} Multi',
+          'Destruye los {C:attention}Comodines adyacentes{}',
+          'si no destruyes 3 cartas del 2 al 10 o As',
+          '{C:inactive}(#1#/3 al final de la Apuesta)'
+        }
+      },
     },
-    Tag = {
+Tag = {
       tag_Sculio_unstoppable = {
         name = 'Etiqueta Imparable',
         text = {
