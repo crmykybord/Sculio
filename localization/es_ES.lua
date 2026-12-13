@@ -182,9 +182,9 @@
       j_Sculio_anatomy = {
         name = 'Anatomía',
         text = {
-          'Cada {C:attention}carta de número{} tiene',
-          'una prob. {C:green}igual a su valor{}',
-          'de reactivarse',
+          'Cada {C:attention}carta enumerada{} tiene una',
+          'prob. {C:green}#1# en #2#{} más sus',
+          '{C:chips}fichas{} base de reactivarse',
         }
       },  
       -- 11. Handheld
@@ -331,10 +331,9 @@
       j_Sculio_bad_trip = {
         name = 'Mala Nota',
         text = {
-          'Después {C:attention}#1#{} ronda, vende esta',
+          'Después {C:attention}#1#{} {C:inactive}({C:attention}#2#{C:inactive}/#1#){} rondas, vende esta',
           'carta para {C:attention}aleatorizar{} {C:red}todas{}',
           'las cartas de tu baraja',
-          '{C:inactive}(Actualmente {C:attention}#2#{C:inactive} / #1#)'
         },
       }, 
       -- 26. Receipt
@@ -361,7 +360,7 @@
         name = 'Nevera',
         text = {
           'Los {C:attention}Comodines de comida{}',
-          'su a derecha no pueden',
+          'a su derecha no pueden',
           "{C:attention}decaer{}, {C:attention}expirar{}",
         },
       }, 
@@ -379,11 +378,10 @@
       j_Sculio_prescription = { 
         name = 'Prescripción',
         text = {
-          'Después de {C:attention}#1#{} rondas, vende este',
+          'Después de {C:attention}#1#{} rondas {C:inactive}({C:attention}#2#{C:inactive}/#1#){}, vende este',
           'comodín para {C:attention}remover{} todas las',
           '{C:attention}enfermedades{} de tus {C:attention}comodines',
           'y {C:attention}restaurar perecibles caducados{}',
-          '{C:inactive}(Actualmente {C:attention}#2#{C:inactive} / #1#)'
         },
       },
       -- 31. Intuition
@@ -1046,8 +1044,8 @@
       j_Sculio_cuprite = {
         name = 'Cuprita',
         text = {
-          'Obtiene {X:mult,C:white}X#1#{} Multi',
-          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Corazones{} sacados',
+          'Obtiene {X:mult,C:white}X#1#{} Multi cada',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Corazones{} sacados',
           '{C:inactive}(Actualmente {X:mult,C:white}X#2#{}{C:inactive} Multi)'
         }
       },
@@ -1055,18 +1053,18 @@
       j_Sculio_stibnite = {
         name = 'Estibina',
         text = {
-          'Obtiene {C:chips}+#1#{} Fichas por cada',
+          'Obtiene {C:chips}+#1#{} Fichas cada',
           'cada {C:attention}6 {C:inactive}(#3#/6){} {C:spades}Espadas{} sacadas',
-          '{C:inactive}(Actualmente +#2# Fichas)'
+          '{C:inactive}(Actualmente {C:chips}+#2#{} Fichas)'
         }
       },
       -- 103. Malachite
       j_Sculio_malachite = {
         name = 'Malaquita',
         text = {
-          'Obtiene {C:mult}+#1#{} Multi',
-          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Tréboles{} sacados',
-          '{C:inactive}(Actualmente +#2# Multi)'
+          'Obtiene {C:mult}+#1#{} Multi cada',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Tréboles{} sacados',
+          '{C:inactive}(Actualmente {C:mult}+#2#{} Multi)'
         }
       },
       -- 104. Bismuth
@@ -1074,7 +1072,7 @@
         name = 'Bismuto',
         text = {
           'Obtiene {C:money}+#1#{} de valor de venta',
-          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:diamonds}Diamantes{} sacados'
+          'cada {C:attention}6 {C:inactive}(#2#/6){} {C:diamonds}Diamantes{} sacados'
         }
       },
       -- 105. Ambulance Chaser
@@ -1116,25 +1114,27 @@
       j_Sculio_shop_sign_a = {
         name = 'Letrero de Tienda',
         text = {
-          'Tienda abierta: cartas anotadas',
-          '+{C:money}$3{} cada una',
-          'Cambia con cada mano'
+          "{C:inactive,s:0.8}Tienda abierta{}",
+          'Las cartas anotadas',
+          'otorgan {C:money}$3{}',
+          '{C:inactive,s:0.8}(La tienda abre y ceirra con cada mano){}'
         }
       },
       j_Sculio_shop_sign_b = {
         name = 'Letrero de Tienda',
         text = {
-          'Tienda cerrada:',
-          '{X:mult,C:white}X0.75{} Multi',
-          'Cambia con cada mano'
+          "{C:inactive,s:0.8}Tienda cerrada{}",
+          'Las cartas anotadas',
+          'otorgan {X:mult,C:white}X0.75{} Multi',
+          '{C:inactive,s:0.8}(La tienda abre y ceirra con cada mano){}'
         }
       },
       -- 113. Bermuda Triangle
       j_Sculio_bermuda_triangle = {
         name = 'Triángulo de las Bermudas',
         text = {
-          'Cualquier grupo de {C:attention}3 cartas{} cuenta',
-          'como una {C:attention}tercia{} y todas anotan'
+          'Jugar exactamente {C:attention}3{} cartas cuenta',
+          'como una {C:attention}tercia{}',
         }
       },
       -- 114. Petrified Clover
@@ -1146,8 +1146,8 @@
       j_Sculio_brass_knuckles = {
         name = 'Puños de Latón',
         text = {
-          '{C:mult}+#1#{} Multi por cada',
-          'mano restante esta ronda',
+          '{C:mult}+#1#{} Multi por',
+          'cada {C:blue}mano restante',
           '{C:inactive}(Actualmente {C:mult}+#2#{} Multi)'
         }
       },
@@ -1166,9 +1166,10 @@
         name = 'Explosivo Improvisado',
         text = {
           '{X:mult,C:white}X3{} Multi',
-          'Destruye los {C:attention}Comodines adyacentes{}',
-          'si no destruyes 3 cartas del 2 al 10 o As',
-          '{C:inactive}(#1#/3 al final de la Apuesta)'
+          '{C:red}Destruye los {C:attention}Comodines{} adyacentes',
+          'si no {C:red}destruyes{} X cartas enumeradas',
+          "en esta Apuesta",
+          '{C:inactive}(#1#/2)'
         }
       },
     },
@@ -1763,6 +1764,9 @@ Tag = {
     dictionary = {
       k_Sculio_binary_scale_chips = '01000011',
       k_Sculio_binary_scale_mult = '01001101',
+      k_Sculio_shop_sign_open = '¡Tienda abierta!',
+      k_Sculio_shop_sign_closed = '¡Tienda cerrada!',
+      k_Sculio_makeshift_explosive_boom = '¡Bum!',
       k_Sculio_crime_scene = '¡+Multi!',
       k_Sculio_mad_scientist_spawn = '¡Ciencia!',
       k_Sculio_beyond_reach_saved = '¡No estaba fuera de alcance!',
