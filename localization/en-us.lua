@@ -1086,7 +1086,12 @@ return {
       -- 106. Roll Call
       j_Sculio_roll_call = {
         name = 'Roll Call',
-        text = { 'No effect' }
+        text = {
+          '{C:mult}+#1#{} Mult if your hand contains',
+          'a {C:attention}rank{} you haven\'t played',
+          'this Ante',
+          '{s:0.7}(Ranks played: #2#){}'
+        }
       },
       -- 107. Psychosis
       j_Sculio_psychosis = {
@@ -1170,8 +1175,8 @@ return {
         text = {
           '{X:mult,C:white}X#1#{} Mult',
           '{C:red}Destroys{} adjacent {C:attention}Jokers{}',
-          'at the end of the {C:attention}Ante{} if you',
-          'haven\'t skipped any {C:attention}Blinds{}'
+          'and {C:red}self-destructs{} at the end of the',
+          '{C:attention}Ante{} if you haven\'t skipped any {C:attention}Blinds{}'
         }
       },
     },

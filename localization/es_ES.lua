@@ -1083,7 +1083,12 @@
       -- 106. Roll Call
       j_Sculio_roll_call = {
         name = 'Pase de Lista',
-        text = { 'Sin efecto' }
+        text = {
+          '{C:mult}+#1#{} Multi si tu mano contiene',
+          'una {C:attention}categoría{} que no has jugado',
+          'en esta Apuesta',
+          '{s:0.7}(Categorías jugadas: #2#){}'
+        }
       },
       -- 107. Psychosis
       j_Sculio_psychosis = {
@@ -1167,8 +1172,8 @@
         text = {
           '{X:mult,C:white}X#1#{} Multi',
           '{C:red}Destruye{} los {C:attention}Comodines{} adyacentes',
-          'al final de la {C:attention}Apuesta{} si no has',
-          'omitido ninguna {C:attention}Ciega{}'
+          'y {C:red}se autodestruye{} al final de la',
+          '{C:attention}Apuesta{} si no has omitido ninguna {C:attention}Ciega{}'
         }
       },
     },
