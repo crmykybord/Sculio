@@ -1169,9 +1169,9 @@ return {
         name = 'Makeshift Explosive',
         text = {
           '{X:mult,C:white}X#1#{} Mult',
-          '{C:red}Destroys{} adjacent {C:attention}Jokers{} if you',
-          'haven\'t {C:red}destroyed{} {C:attention}#3#{} {C:inactive}(#2#/#3#){}',
-          'numbered cards this Ante.',
+          '{C:red}Destroys{} adjacent {C:attention}Jokers{}',
+          'at the end of the {C:attention}Ante{} if you',
+          'haven\'t skipped any {C:attention}Blinds{}'
         }
       },
     },

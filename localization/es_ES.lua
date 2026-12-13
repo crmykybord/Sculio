@@ -1167,8 +1167,8 @@
         text = {
           '{X:mult,C:white}X#1#{} Multi',
           '{C:red}Destruye{} los {C:attention}Comodines{} adyacentes',
-          'si no {C:red}destruyes{} {C:attention}#3#{} {C:inactive}(#2#/#3#){} cartas',
-          "enumeradas en esta Apuesta",
+          'al final de la {C:attention}Apuesta{} si no has',
+          'omitido ninguna {C:attention}Ciega{}'
         }
       },
     },
