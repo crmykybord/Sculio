@@ -1087,7 +1087,7 @@
           '{C:mult}+#1#{} Multi si tu mano contiene',
           'una {C:attention}categoría{} que no has jugado',
           'en esta Apuesta',
-          '{C:inactive,s:0.7}(Categorías jugadas:){}'
+          '{C:inactive,s:0.7}(Categorías jugadas:){}',
           "{C:inactive,s:0.7}#2#{}",
         }
       },
