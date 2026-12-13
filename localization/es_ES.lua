@@ -1117,7 +1117,7 @@
           "{C:inactive,s:0.8}Tienda abierta{}",
           'Las cartas anotadas',
           'otorgan {C:money}$3{}',
-          '{C:inactive,s:0.8}(Cambia en
+          '{C:inactive,s:0.8}(Cambia en cada mano){}'
         }
       },
       j_Sculio_shop_sign_b = {
