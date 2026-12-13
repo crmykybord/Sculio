@@ -1058,7 +1058,7 @@ return {
         text = {
           'Gains {C:chips}+#1#{} Chips every',
           '{C:attention}6 {C:inactive}(#3#/6){} {C:spades}Spades{} drawn',
-          '{C:inactive}(Currently {C:chips}+#2#{} Chips)'
+          '{C:inactive}(Currently {C:chips}+#2#{} {C:inactive}Chips)'
         }
       },
       -- 103. Malachite
@@ -1067,7 +1067,7 @@ return {
         text = {
           'Gains {C:mult}+#1#{} Mult every',
           '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Clubs{} drawn',
-          '{C:inactive}(Currently {C:mult}+#2#{} Mult)'
+          '{C:inactive}(Currently {C:mult}+#2#{} {C:inactive}Mult)'
         }
       },
       -- 104. Bismuth
@@ -1120,7 +1120,7 @@ return {
           '{C:inactive,s:0.8}Shop open{}',
           'Scored cards',
           'give {C:money}+$3{}',
-          '{C:inactive,s:0.8}(Shop opens and closes each hand){}'
+          '{C:inactive,s:0.8}(Changes each hand){}'
         }
       },
       j_Sculio_shop_sign_b = {
@@ -1129,15 +1129,15 @@ return {
           '{C:inactive,s:0.8}Shop closed{}',
           'Scored cards',
           'give {X:mult,C:white}X0.75{} Mult',
-          '{C:inactive,s:0.8}(Shop opens and closes each hand){}'
+          '{C:inactive,s:0.8}(Changes each hand){}'
         }
       },
       -- 113. Bermuda Triangle
       j_Sculio_bermuda_triangle = {
         name = 'Bermuda Triangle',
         text = {
-          'Playing exactly {C:attention}3{} cards counts',
-          'as a {C:attention}Three of a Kind{}'
+          'Playing exactly {C:attention}3{} cards',
+          'counts as a {C:attention}Three of a Kind{}'
         }
       },
       -- 114. Petrified Clover
@@ -1150,7 +1150,7 @@ return {
         name = 'Brass Knuckles',
         text = {
           '{C:mult}+#1#{} Mult for',
-          'each {C:blue}remaining hand{}',
+          'each {C:blue}hand{} remaining',
           '{C:inactive}(Currently {C:mult}+#2#{} Mult)'
         }
       },
@@ -1169,10 +1169,9 @@ return {
         name = 'Makeshift Explosive',
         text = {
           '{X:mult,C:white}X#1#{} Mult',
-          '{C:red}Destroys adjacent {C:attention}Jokers{}',
-          'if fewer than #3# cards ranked 2–10 or Ace',
-          'were destroyed this Ante',
-          '{C:inactive}(#2#/#3#)'
+          '{C:red}Destroys{} adjacent {C:attention}Jokers{} if you',
+          'haven\'t {C:red}destroyed{} {C:attention}#3#{} {C:inactive}(#2#/#3#){}',
+          'numbered cards this Ante.',
         }
       },
     },
