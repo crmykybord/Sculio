@@ -1090,7 +1090,8 @@ return {
           '{C:mult}+#1#{} Mult if your hand contains',
           'a {C:attention}rank{} you haven\'t played',
           'this Ante',
-          '{C:inactive,s:0.7}(Ranks played: #2#){}'
+          '{C:inactive,s:0.7}(Ranks played:){}'
+          "{C:inactive,s:0.7}#2#{}",
         }
       },
       -- 107. Psychosis
