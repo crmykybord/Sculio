@@ -52,7 +52,6 @@ local skip_files = {
   ['17_the_siege.lua'] = true,
   -- Jokers without an effect
   ['105_ambulance_chaser.lua'] = true,
-  ['106_roll_call.lua'] = true,
   ['107_psychosis.lua'] = true,
   ['108_anti_piracy.lua'] = true,
   ['109_keeper.lua'] = true,
