@@ -1,11 +1,11 @@
 SMODS.Joker {
   key = 'makeshift_explosive',
   attributes = { 'xmult', 'destroy_joker' },
-  eternal_compat = true,
+  eternal_compat = false,
   blueprint_compat = false,
   perishable_compat = false,
   rental_compat = true,
-  config = { extra = { x_mult = 3 } },
+  config = { extra = { x_mult = 4 } },
   unlocked = true,
   discovered = false,
   rarity = 2, -- Uncommon
@@ -39,7 +39,7 @@ SMODS.Joker {
         end
         G.E_MANAGER:add_event(Event({
           func = function()
-            if card and not card.REMOVED then card:juice_up(0.8, 0.8) end
+            if card and not card.REMOVED then card:start_dissolve(nil, nil, 1.6) end
             for _, adjacent in ipairs(to_dissolve) do
               if adjacent and not adjacent.REMOVED then adjacent:start_dissolve(nil, nil, 1.6) end
             end
