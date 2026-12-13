@@ -1117,7 +1117,7 @@
           "{C:inactive,s:0.8}Tienda abierta{}",
           'Las cartas anotadas',
           'otorgan {C:money}$3{}',
-          '{C:inactive,s:0.8}(La tienda abre y ceirra con cada mano){}'
+          '{C:inactive,s:0.8}(Cambia en
         }
       },
       j_Sculio_shop_sign_b = {
@@ -1126,15 +1126,15 @@
           "{C:inactive,s:0.8}Tienda cerrada{}",
           'Las cartas anotadas',
           'otorgan {X:mult,C:white}X0.75{} Multi',
-          '{C:inactive,s:0.8}(La tienda abre y ceirra con cada mano){}'
+          '{C:inactive,s:0.8}(Cambia en cada mano){}'
         }
       },
       -- 113. Bermuda Triangle
       j_Sculio_bermuda_triangle = {
         name = 'Triángulo de las Bermudas',
         text = {
-          'Jugar exactamente {C:attention}3{} cartas cuenta',
-          'como una {C:attention}tercia{}',
+          'Jugar exactamente {C:attention}3{} cartas',
+          'cuenta como una {C:attention}tercia{}',
         }
       },
       -- 114. Petrified Clover
@@ -1147,7 +1147,7 @@
         name = 'Puños de Latón',
         text = {
           '{C:mult}+#1#{} Multi por',
-          'cada {C:blue}mano restante',
+          'cada {C:blue}mano{} restante',
           '{C:inactive}(Actualmente {C:mult}+#2#{} Multi)'
         }
       },
@@ -1165,11 +1165,10 @@
       j_Sculio_makeshift_explosive = {
         name = 'Explosivo Improvisado',
         text = {
-          '{X:mult,C:white}X3{} Multi',
-          '{C:red}Destruye los {C:attention}Comodines{} adyacentes',
-          'si no {C:red}destruyes{} X cartas enumeradas',
-          "en esta Apuesta",
-          '{C:inactive}(#1#/2)'
+          '{X:mult,C:white}X#1#{} Multi',
+          '{C:red}Destruye{} los {C:attention}Comodines{} adyacentes',
+          'si no {C:red}destruyes{} {C:attention}#3#{} {C:inactive}(#2#/#3#){} cartas',
+          "enumeradas en esta Apuesta",
         }
       },
     },

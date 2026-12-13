@@ -1047,8 +1047,8 @@ return {
       j_Sculio_cuprite = {
         name = 'Cuprite',
         text = {
-          'Gains {X:mult,C:white}X#1#{} Mult for every',
-          '{C:hearts}6 (#3#/6) Hearts{} drawn',
+          'Gains {X:mult,C:white}X#1#{} Mult every',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Hearts{} drawn',
           '{C:inactive}(Currently {X:mult,C:white}X#2#{}{C:inactive} Mult)'
         }
       },
@@ -1056,26 +1056,26 @@ return {
       j_Sculio_stibnite = {
         name = 'Stibnite',
         text = {
-          'Gains {C:chips}+#1#{} Chips for every',
-          '{C:spades}6 (#3#/6) Spades{} drawn',
-          '{C:inactive}(Currently +#2# Chips)'
+          'Gains {C:chips}+#1#{} Chips every',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:spades}Spades{} drawn',
+          '{C:inactive}(Currently {C:chips}+#2#{} Chips)'
         }
       },
       -- 103. Malachite
       j_Sculio_malachite = {
         name = 'Malachite',
         text = {
-          'Gains {C:mult}+#1#{} Mult for every',
-          '{C:clubs}6 (#3#/6) Clubs{} drawn',
-          '{C:inactive}(Currently +#2# Mult)'
+          'Gains {C:mult}+#1#{} Mult every',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Clubs{} drawn',
+          '{C:inactive}(Currently {C:mult}+#2#{} Mult)'
         }
       },
       -- 104. Bismuth
       j_Sculio_bismuth = {
         name = 'Bismuth',
         text = {
-          'Gains {C:money}+#1#{} sell value for every',
-          '{C:diamonds}6 (#2#/6) Diamonds{} drawn'
+          'Gains {C:money}+#1#{} sell value',
+          'every {C:attention}6 {C:inactive}(#2#/6){} {C:diamonds}Diamonds{} drawn'
         }
       },
       -- 105. Ambulance Chaser
@@ -1117,25 +1117,27 @@ return {
       j_Sculio_shop_sign_a = {
         name = 'Shop Sign',
         text = {
-          'Shop open: scored cards give',
-          '+{C:money}$3{} each',
-          'Switches each hand'
+          '{C:inactive,s:0.8}Shop open{}',
+          'Scored cards',
+          'give {C:money}+$3{}',
+          '{C:inactive,s:0.8}(Shop opens and closes each hand){}'
         }
       },
       j_Sculio_shop_sign_b = {
         name = 'Shop Sign',
         text = {
-          'Shop closed:',
-          '{X:mult,C:white}X0.75{} Mult',
-          'Switches each hand'
+          '{C:inactive,s:0.8}Shop closed{}',
+          'Scored cards',
+          'give {X:mult,C:white}X0.75{} Mult',
+          '{C:inactive,s:0.8}(Shop opens and closes each hand){}'
         }
       },
       -- 113. Bermuda Triangle
       j_Sculio_bermuda_triangle = {
         name = 'Bermuda Triangle',
         text = {
-          'Any {C:attention}3 cards{} count as a',
-          '{C:attention}Three of a Kind{} and all score'
+          'Playing exactly {C:attention}3{} cards counts',
+          'as a {C:attention}Three of a Kind{}'
         }
       },
       -- 114. Petrified Clover
@@ -1147,8 +1149,8 @@ return {
       j_Sculio_brass_knuckles = {
         name = 'Brass Knuckles',
         text = {
-          '{C:mult}+#1#{} Mult for each',
-          'hand remaining this round',
+          '{C:mult}+#1#{} Mult for',
+          'each {C:blue}remaining hand{}',
           '{C:inactive}(Currently {C:mult}+#2#{} Mult)'
         }
       },
@@ -1166,10 +1168,11 @@ return {
       j_Sculio_makeshift_explosive = {
         name = 'Makeshift Explosive',
         text = {
-          '{X:mult,C:white}X3{} Mult',
-          'Destroys adjacent {C:attention}Jokers{} if you',
-          'haven\'t destroyed 3 cards ranked 2–10 or Ace',
-          '{C:inactive}(#1#/3 by the end of the Ante)'
+          '{X:mult,C:white}X#1#{} Mult',
+          '{C:red}Destroys adjacent {C:attention}Jokers{}',
+          'if fewer than #3# cards ranked 2–10 or Ace',
+          'were destroyed this Ante',
+          '{C:inactive}(#2#/#3#)'
         }
       },
     },
@@ -1768,6 +1771,9 @@ return {
     dictionary = {
       k_Sculio_binary_scale_chips = '01000011',
       k_Sculio_binary_scale_mult = '01001101',
+      k_Sculio_shop_sign_open = 'Shop Open!',
+      k_Sculio_shop_sign_closed = 'Shop Closed!',
+      k_Sculio_makeshift_explosive_boom = 'Boom!',
       k_Sculio_crime_scene = '+Mult!',
       k_Sculio_mad_scientist_spawn = 'Science!',
       k_Sculio_beyond_reach_saved = 'It was not beyond reach!',
