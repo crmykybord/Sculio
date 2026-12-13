@@ -1055,7 +1055,7 @@
         text = {
           'Obtiene {C:chips}+#1#{} Fichas cada',
           'cada {C:attention}6 {C:inactive}(#3#/6){} {C:spades}Espadas{} sacadas',
-          '{C:inactive}(Actualmente {C:chips}+#2#{} Fichas)'
+          '{C:inactive}(Actualmente {C:chips}+#2#{} {C:inactive}Fichas)'
         }
       },
       -- 103. Malachite
@@ -1064,7 +1064,7 @@
         text = {
           'Obtiene {C:mult}+#1#{} Multi cada',
           '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Tréboles{} sacados',
-          '{C:inactive}(Actualmente {C:mult}+#2#{} Multi)'
+          '{C:inactive}(Actualmente {C:mult}+#2#{} {C:inactive}Multi)'
         }
       },
       -- 104. Bismuth
