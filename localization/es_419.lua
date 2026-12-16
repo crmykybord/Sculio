@@ -427,8 +427,8 @@
         text = {
           'Gana {X:mult,C:white}X#2#{} Multi cada vez',
           'que una {C:attention}carta de la suerte{}',
-          '{C:red}no se activa{}, se reinicia cuando',
-          'una {C:attention}carta de la suerte{} se {C:green}activa{}',
+          '{C:red}no se activa{}; se reinicia',
+          'al final de la ronda',
           '{C:inactive}(Actualmente {X:mult,C:white} X#1# {C:inactive} Multi)'
         },
       }, 
@@ -934,7 +934,7 @@
       j_Sculio_anonymity = {
         name = 'Anonimato',
         text = {
-          'Las cartas de figura siempre salen',
+          'Las {C:attention}cartas de figura{} siempre salen',
           'boca abajo y este comodín obtiene',
           '{C:mult}+#1#{} Multi por carta de figura anotada',
           '{C:inactive}(Actualmente {C:mult}+#2#{C:inactive} Multi){}',
@@ -945,8 +945,8 @@
         name = 'Frasco de Eneldo',
         text = {
           'Al destruir una {C:attention}Carta de la Suerte{},',
-          'otorga {C:green}+0.25{} a todas las probabilidades',
-          '{C:inactive}(Máx. {C:green}+5{}{C:inactive}){}',
+          'aumenta en {C:green}+0.25{} a todas',
+          "las {C:green}probabilidades{} {C:inactive}(Máx. {C:green}+5{}{C:inactive}){}",
           '{C:inactive}(Actualmente {C:green}+#1#{C:inactive}){}',
         },
       },
@@ -1078,7 +1078,12 @@
       -- 105. Ambulance Chaser
       j_Sculio_ambulance_chaser = {
         name = 'Cazador de Ambulancias',
-        text = { 'Sin efecto' }
+        text = {
+          'Crea una carta del {C:tarot}Tarot{} al azar',
+          'por cada mano jugada que',
+          "no derrote la {C:attention}Ciega{}",
+          '{C:inactive}(Debe haber espacio)'
+        }
       },
       -- 106. Roll Call
       j_Sculio_roll_call = {
@@ -1099,12 +1104,21 @@
       -- 108. Anti-Piracy
       j_Sculio_anti_piracy = {
         name = 'Anti-Piratería',
-        text = { 'Sin efecto' }
+        text = {
+          'Prob. de {C:green}#1# en #2#{} de robar',
+          'un {C:attention}Consumible{} o {C:attention}Comodín{}',
+          'al entrar en la Tienda o renovarla',
+          '{C:inactive}(Ignora cartas con coste $0)'
+        }
       },
       -- 109. Keeper
       j_Sculio_keeper = {
         name = 'Guardián',
-        text = { 'Sin efecto' }
+        text = {
+          'Obtiene {X:mult,C:white}X#1#{} Multi y otorga {C:money}+$#2#{}',
+          'al {C:red}destruir{} una {C:attention}Carta de Oro{}',
+          '{C:inactive}(Actualmente {X:mult,C:white}X#3#{C:inactive} Multi)'
+        }
       },
       -- 110. Sugary Cereal
       j_Sculio_sugary_cereal = {
@@ -1114,7 +1128,10 @@
       -- 111. Cheque
       j_Sculio_cheque = {
         name = 'Cheque',
-        text = { 'Sin efecto' }
+        text = {
+          'Las {C:attention}Ciegas{} derrotadas',
+          'otorgan {C:money}$4{} adicional'
+        }
       },
       -- 112. Shop Sign
       j_Sculio_shop_sign_a = {
@@ -1146,7 +1163,12 @@
       -- 114. Petrified Clover
       j_Sculio_petrified_clover = {
         name = 'Trébol Petrificado',
-        text = { 'Sin efecto' }
+        text = {
+          'Reduce todas las probabilidades',
+          'a {C:green}0.25{}',
+          'Gana {C:money}$1{} por cada',
+          'probabilidad fallida'
+        }
       },
       -- 115. Brass Knuckles
       j_Sculio_brass_knuckles = {
@@ -1160,12 +1182,20 @@
       -- 116. Fake ID
       j_Sculio_fake_id = {
         name = 'Identificación Falsa',
-        text = { 'Sin efecto' }
+        text = {
+          'Las primeras {C:attention}3{} cartas anotadas',
+          'comparten el efecto de una',
+          '{C:attention}Mejora{} al azar',
+          '{C:inactive}(Copiará: #1#){}'
+        }
       },
       -- 117. Dissimulation
       j_Sculio_dissimulation = {
         name = 'Disimulación',
-        text = { 'Sin efecto' }
+        text = {
+          'Las {C:dark_edition}Ediciones Negativas{}',
+          'otorgan {X:mult,C:white}X1.5{} Multi'
+        }
       },
       -- 118. Makeshift Explosive
       j_Sculio_makeshift_explosive = {
@@ -1174,7 +1204,7 @@
           '{X:mult,C:white}X#1#{} Multi',
           '{C:red}Destruye{} los {C:attention}Comodines{} adyacentes',
           'y {C:red}se autodestruye{} al final de la',
-          '{C:attention}Apuesta{} si no has omitido ninguna {C:attention}Ciega{}'
+          '{C:attention}Apuesta{} si no se omitió ninguna {C:attention}Ciega{}'
         }
       },
     },
@@ -1772,6 +1802,8 @@ Tag = {
       k_Sculio_shop_sign_open = '¡Tienda abierta!',
       k_Sculio_shop_sign_closed = '¡Tienda cerrada!',
       k_Sculio_makeshift_explosive_boom = '¡Bum!',
+      k_Sculio_makeshift_explosive_disarmed = '¡Desarmado!',
+      k_Sculio_makeshift_explosive_armed = '¡Armado!',
       k_Sculio_crime_scene = '¡+Multi!',
       k_Sculio_mad_scientist_spawn = '¡Ciencia!',
       k_Sculio_beyond_reach_saved = '¡No estaba fuera de alcance!',
@@ -1781,6 +1813,7 @@ Tag = {
       k_Sculio_getaway_win = '¡Fuga!',
       k_Sculio_ecg_discard = '+1 Descarte',
       k_Sculio_kfc_stole = 'Robó $#1#',
+      k_Sculio_stolen = '¡Robado!',
       k_Sculio_none = 'Nada',
       k_Sculio_profane_drain = 'Dranada',
       k_Sculio_plus_inverted = '+1 Tarot Invertido',
