@@ -6,7 +6,7 @@ return {
         text = {
           'A vanilla-esque mod that aims to add',
           'new and faithful content to Balatro',
-          '90 Jokers, 18 Inverted Tarots, 7 Enhancements',
+          '108 Jokers, 18 Inverted Tarots, 7 Enhancements',
           "1 Seal and 4 Decks",
           ' ',
           '{C:attention}Credits:{}',
@@ -436,8 +436,8 @@ return {
         text = {
           'This Joker gains {X:mult,C:white} X#2# {} Mult',
           'every time a {C:attention}Lucky{} card',
-          '{C:red}fails{} to trigger, resets when a',
-          '{C:attention}Lucky{} card {C:green}successfully{} triggers',
+          '{C:red}fails{} to trigger; resets',
+          'at the end of the round',
           '{C:inactive}(Currently {X:mult,C:white} X#1# {C:inactive} Mult)'
         },
       }, 
@@ -1043,6 +1043,172 @@ return {
           '{C:inactive,s:0.8}(Currently {C:chips,s:0.8}+#1#{}{C:inactive,s:0.8} Chips, {C:mult,s:0.8}+#2#{}{C:inactive,s:0.8} Mult, {X:mult,C:white,s:0.8}X#3#{}{C:inactive,s:0.8} Mult, and {X:chips,C:white,s:0.8}X#4#{}{C:inactive,s:0.8} Chips)',
         }
       },
+      -- 101. Cuprite
+      j_Sculio_cuprite = {
+        name = 'Cuprite',
+        text = {
+          'Gains {X:mult,C:white}X#1#{} Mult every',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Hearts{} drawn',
+          '{C:inactive}(Currently {X:mult,C:white}X#2#{}{C:inactive} Mult)'
+        }
+      },
+      -- 102. Stibnite
+      j_Sculio_stibnite = {
+        name = 'Stibnite',
+        text = {
+          'Gains {C:chips}+#1#{} Chips every',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:spades}Spades{} drawn',
+          '{C:inactive}(Currently {C:chips}+#2#{} {C:inactive}Chips)'
+        }
+      },
+      -- 103. Malachite
+      j_Sculio_malachite = {
+        name = 'Malachite',
+        text = {
+          'Gains {C:mult}+#1#{} Mult every',
+          '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Clubs{} drawn',
+          '{C:inactive}(Currently {C:mult}+#2#{} {C:inactive}Mult)'
+        }
+      },
+      -- 104. Bismuth
+      j_Sculio_bismuth = {
+        name = 'Bismuth',
+        text = {
+          'Gains {C:money}+#1#{} sell value',
+          'every {C:attention}6 {C:inactive}(#2#/6){} {C:diamonds}Diamonds{} drawn'
+        }
+      },
+      -- 105. Ambulance Chaser
+      j_Sculio_ambulance_chaser = {
+        name = 'Ambulance Chaser',
+        text = {
+          'Create a random {C:tarot}Tarot{} for every',
+          'hand played that doesn\'t win a blind',
+          '{C:inactive}(Must have room)'
+        }
+      },
+      -- 106. Roll Call
+      j_Sculio_roll_call = {
+        name = 'Roll Call',
+        text = {
+          '{C:mult}+#1#{} Mult if your hand contains',
+          'a {C:attention}rank{} you haven\'t played',
+          'this Ante',
+          '{C:inactive,s:0.7}(Ranks played:){}',
+          "{C:inactive,s:0.7}#2#{}",
+        }
+      },
+      -- 107. Psychosis
+      j_Sculio_psychosis = {
+        name = 'Psychosis',
+        text = { 'No effect' }
+      },
+      -- 108. Anti-Piracy
+      j_Sculio_anti_piracy = {
+        name = 'Anti-Piracy',
+        text = {
+          '{C:green}#1# in #2#{} chance to steal a',
+          '{C:attention}Consumable{} or {C:attention}Joker{}',
+          'when entering or rerolling the Shop',
+          '{C:inactive}(Ignores $0-cost cards)'
+        }
+      },
+      -- 109. Keeper
+      j_Sculio_keeper = {
+        name = 'Keeper',
+        text = {
+          'Gains {X:mult,C:white}X#1#{} Mult and gives',
+          '{C:money}+$#2#{} for each destroyed {C:attention}Gold Card{}',
+          '{C:inactive}(Currently {X:mult,C:white}X#3#{C:inactive} Mult)'
+        }
+      },
+      -- 110. Sugary Cereal
+      j_Sculio_sugary_cereal = {
+        name = 'Sugary Cereal',
+        text = { 'No effect' }
+      },
+      -- 111. Cheque
+      j_Sculio_cheque = {
+        name = 'Cheque',
+        text = {
+          'All defeated Blinds give an additional',
+          '{C:money}$4{} (ignores Red Stake)'
+        }
+      },
+      -- 112. Shop Sign
+      j_Sculio_shop_sign_a = {
+        name = 'Shop Sign',
+        text = {
+          '{C:inactive,s:0.8}Shop open{}',
+          'Scored cards',
+          'give {C:money}+$3{}',
+          '{C:inactive,s:0.8}(Changes each hand){}'
+        }
+      },
+      j_Sculio_shop_sign_b = {
+        name = 'Shop Sign',
+        text = {
+          '{C:inactive,s:0.8}Shop closed{}',
+          'Scored cards',
+          'give {X:mult,C:white}X0.75{} Mult',
+          '{C:inactive,s:0.8}(Changes each hand){}'
+        }
+      },
+      -- 113. Bermuda Triangle
+      j_Sculio_bermuda_triangle = {
+        name = 'Bermuda Triangle',
+        text = {
+          'Playing exactly {C:attention}3{} cards',
+          'counts as a {C:attention}Three of a Kind{}'
+        }
+      },
+      -- 114. Petrified Clover
+      j_Sculio_petrified_clover = {
+        name = 'Petrified Clover',
+        text = {
+          'Reduces all probabilities to',
+          '{C:green}0.25x{}',
+          'Earn {C:money}$1{} for each',
+          'failed probability'
+        }
+      },
+      -- 115. Brass Knuckles
+      j_Sculio_brass_knuckles = {
+        name = 'Brass Knuckles',
+        text = {
+          '{C:mult}+#1#{} Mult for',
+          'each {C:blue}hand{} remaining',
+          '{C:inactive}(Currently {C:mult}+#2#{} Mult)'
+        }
+      },
+      -- 116. Fake ID
+      j_Sculio_fake_id = {
+        name = 'Fake ID',
+        text = {
+          'First {C:attention}3{} scored cards share',
+          'the effect of a random',
+          '{C:attention}Enhancement{}',
+          '{C:inactive}(Will copy: #1#){}'
+        }
+      },
+      -- 117. Dissimulation
+      j_Sculio_dissimulation = {
+        name = 'Dissimulation',
+        text = {
+          '{C:dark_edition}Negative Editions{}',
+          'give {X:mult,C:white}X1.5{} Mult'
+        }
+      },
+      -- 118. Makeshift Explosive
+      j_Sculio_makeshift_explosive = {
+        name = 'Makeshift Explosive',
+        text = {
+          '{X:mult,C:white}X#1#{} Mult',
+          '{C:red}Destroys{} adjacent {C:attention}Jokers{}',
+          'and {C:red}self-destructs{} at the end of the',
+          '{C:attention}Ante{} if no {C:attention}Blind{} was skipped'
+        }
+      },
     },
     Tag = {
       tag_Sculio_unstoppable = {
@@ -1639,6 +1805,11 @@ return {
     dictionary = {
       k_Sculio_binary_scale_chips = '01000011',
       k_Sculio_binary_scale_mult = '01001101',
+      k_Sculio_shop_sign_open = 'Shop Open!',
+      k_Sculio_shop_sign_closed = 'Shop Closed!',
+      k_Sculio_makeshift_explosive_boom = 'Boom!',
+      k_Sculio_makeshift_explosive_disarmed = 'Disarmed!',
+      k_Sculio_makeshift_explosive_armed = 'Armed!',
       k_Sculio_crime_scene = '+Mult!',
       k_Sculio_mad_scientist_spawn = 'Science!',
       k_Sculio_beyond_reach_saved = 'It was not beyond reach!',
@@ -1648,6 +1819,7 @@ return {
       k_Sculio_getaway_win = 'Getaway!',
       k_Sculio_ecg_discard = '+1 Discard',
       k_Sculio_kfc_stole = 'Stole $#1#',
+      k_Sculio_stolen = 'Stolen!',
       k_Sculio_compatible = 'Compatible',
       k_Sculio_incompatible = 'Incompatible',
       k_Sculio_none = 'None',

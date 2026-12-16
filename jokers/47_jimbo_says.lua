@@ -50,21 +50,15 @@ SMODS.Joker {
       roll_suit(card)
     end
 
-    if context.hand_drawn and context.first_hand_drawn and not context.blueprint then
-      local eval = function() return not card.ability.extra.triggered_this_round end
-      juice_card_until(card, eval, true)
-    end
-
-    if context.before then
+    if context.joker_main then
       if context.blueprint or not card.ability.extra.triggered_this_round then
         local current_suit = card.ability.extra.suit
 
-        local is_flush = false
-        local hand_name = context.scoring_name or ''
-
-        if hand_name:find('Flush', 1, true) then
+        local flush_hand = context.poker_hands and context.poker_hands['Flush']
+        local is_flush = flush_hand and next(flush_hand) ~= nil
+        if is_flush then
           local suit_match = true
-          for _, c in ipairs(context.full_hand) do
+          for _, c in ipairs(context.full_hand or {}) do
             if not SMODS.has_enhancement(c, 'm_wild') then
               local card_suit = c:is_suit(current_suit, false, true) and current_suit or c.base.suit
               if card_suit ~= current_suit then

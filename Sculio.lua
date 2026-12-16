@@ -7,6 +7,7 @@ SMODS.Atlas { key = 'Sculio_Booster', path = 'Booster Packs.png', px = 71, py = 
 SMODS.Atlas { key = 'Sculio_Vouchers', path = 'Vouchers.png', px = 71, py = 95 }
 SMODS.Atlas { key = 'Sculio_Tags_Golden', path = 'Golden Tags.png', px = 34, py = 34 } -- Requires All in Jest mod
 SMODS.Atlas { key = 'Sculio_Sleeves', path = 'sleeves.png', px = 73, py = 95 } -- Requires Cards Sleeves Mod
+SMODS.Sound { key = 'Beep', path = 'Beep.mp3' }
 SMODS.ConsumableType { key = 'inverted_tarot_sculio', primary_colour = HEX 'A84C45', secondary_colour = HEX 'A84C45', collection_rows = { 6, 5 } }
 SMODS.UndiscoveredSprite { key = 'inverted_tarot_sculio', atlas = 'Sculio_Consumables', pos = { x = 2, y = 2 } }
 
@@ -19,7 +20,7 @@ init_localization = function()
 end
 
 SMODS.current_mod.optional_features = function()
-  return { post_trigger = true, retrigger_joker = true, object_weights = true }
+  return { post_trigger = true, retrigger_joker = true, object_weights = true, quantum_enhancements = true }
 end
 
 assert(SMODS.load_file('libs/utils.lua'))()
@@ -50,6 +51,10 @@ local skip_files = {
   -- Disabled until they have an effect
   ['09_arbitrariness.lua'] = true,
   ['17_the_siege.lua'] = true,
+  -- Jokers without an effect
+  ['107_psychosis.lua'] = true,
+  ['110_sugary_cereal.lua'] = true,
+  ['114_petrified_clover.lua'] = true,
 }
 
 load_dir('jokers', skip_files)

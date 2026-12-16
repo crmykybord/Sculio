@@ -30,17 +30,17 @@ SMODS.Joker {
     if context.individual and context.cardarea == G.play and context.other_card and SMODS.has_enhancement(context.other_card, 'm_lucky') and not context.blueprint then
       if not context.other_card.lucky_trigger then
         card.ability.extra.x_mult = card.ability.extra.x_mult + card.ability.extra.x_mult_gain
-
         return { extra = {focus = card, message = localize('k_upgrade_ex'), colour = G.C.MULT}, card = card }
-      elseif card.ability.extra.x_mult > 1 then
-        card.ability.extra.x_mult = 1
-
-        return { extra = {focus = card, message = localize('k_reset'), colour = G.C.MULT}, card = card }
       end
     end
 
     if context.joker_main and card.ability.extra.x_mult > 1 then
       return { xmult = card.ability.extra.x_mult, message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.x_mult } } }
+    end
+
+    if context.end_of_round and context.main_eval and not context.blueprint and card.ability.extra.x_mult > 1 then
+      card.ability.extra.x_mult = 1
+      return { message = localize('k_reset'), colour = G.C.MULT, card = card }
     end
   end
 }

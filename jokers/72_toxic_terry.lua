@@ -32,7 +32,7 @@ SMODS.Joker {
       end
       if removed > 0 then
         local dollars = card.ability.extra.dollars * removed
-        return { message = localize('$') .. dollars, dollars = dollars, colour = G.C.MONEY, card = card, }
+        return { message = localize('$') .. dollars, dollars = dollars, remove_default_message = true, colour = G.C.MONEY, card = card }
       end
     end
   end,
