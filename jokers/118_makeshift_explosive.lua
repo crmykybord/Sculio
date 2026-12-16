@@ -5,7 +5,7 @@ SMODS.Joker {
   blueprint_compat = false,
   perishable_compat = false,
   rental_compat = true,
-  config = { extra = { x_mult = 4 } },
+  config = { extra = { x_mult = 4, beep_timer = 0, phase = nil, armed = true } },
   unlocked = true,
   discovered = false,
   rarity = 2, -- Uncommon
@@ -16,12 +16,56 @@ SMODS.Joker {
   loc_vars = function(self, info_queue, card)
     return { vars = { card.ability.extra.x_mult } }
   end,
+  update = function(self, card, dt)
+    if not G.GAME or card.area ~= G.jokers or card.ability.extra.armed == false then return end
+
+    local extra = card.ability.extra
+    if G.SETTINGS.paused then
+      extra.beep_timer = G.TIMERS.REAL
+      return
+    end
+
+    local phase = extra.phase or 1
+    local beep_interval = phase == 3 and 0.25 or phase == 2 and 0.5 or 0.7
+
+    local now = G.TIMERS.REAL
+    if now - (extra.beep_timer or now) >= beep_interval then
+      extra.beep_timer = now
+      play_sound('Sculio_Beep')
+      local round = math.max(0, G.GAME.round or 0)
+      local shake = 0.1 + math.min(round * 0.002, 0.06)
+      card:juice_up(shake, shake)
+    end
+  end,
   calculate = function(self, card, context)
+    if context.skip_blind and not context.blueprint and card.ability.extra.armed ~= false then
+      card.ability.extra.armed = false
+      card.ability.extra.beep_timer = G.TIMERS.REAL
+      card.ability.extra.phase = nil
+      return { message = localize('k_Sculio_makeshift_explosive_disarmed'), colour = G.C.BLUE, card = card }
+    end
+    if context.ante_change and not context.blueprint and card.ability.extra.armed == false then
+      card.ability.extra.armed = true
+      card.ability.extra.beep_timer = G.TIMERS.REAL
+      card.ability.extra.phase = 1
+      return { message = localize('k_Sculio_makeshift_explosive_armed'), colour = G.C.RED, card = card }
+    end
+    if context.ante_change and not context.blueprint then
+      card.ability.extra.phase = 1
+      card.ability.extra.beep_timer = G.TIMERS.REAL
+    end
+    if context.setting_blind and not context.blueprint then
+      local phase = context.blind and context.blind.boss and 3 or 2
+      if phase > (card.ability.extra.phase or 1) then
+        card.ability.extra.phase = phase
+        card.ability.extra.beep_timer = G.TIMERS.REAL
+      end
+    end
     if context.joker_main then
       return { xmult = card.ability.extra.x_mult }
     end
     if context.end_of_round and context.main_eval and context.beat_boss and not context.game_over and not context.blueprint then
-      local detonated = (G.GAME.skips or 0) == 0
+      local detonated = card.ability.extra.armed ~= false
       if detonated then
         local to_dissolve = {}
         if G.jokers and G.jokers.cards then
