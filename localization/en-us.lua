@@ -918,8 +918,8 @@ return {
       j_Sculio_top_10_joker = {
         name = 'Top 10 Joker!!!',
         text = {
-          'If your {C:attention}first played hand{}',
-          'contains a {C:attention}#1#{}, create a random',
+          'The {C:attention}first time{} you score a',
+          '{C:attention}#1#{}, create a random',
           '{V:1}#2#{} Joker {C:inactive}(#3#/#4#)',
           '{C:inactive}(Must have room){}',
         },
@@ -938,9 +938,9 @@ return {
       j_Sculio_anonymity = {
         name = 'Anonymity',
         text = {
-          'Face cards are always draw',
-          '{C:attention}face down{} this Joker gains {C:mult}+#1#{} Mult',
-          'when a face card is scored',
+          'Face cards are always drawn',
+          '{C:attention}face down{}; gains {C:mult}+#1#{} Mult',
+          'for each face-down card that scores',
           '{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult){}',
         },
       },
@@ -967,10 +967,16 @@ return {
       j_Sculio_joker_hazard = {
         name = 'Joker Hazard',
         text = {
-          '{C:green}#1# in #2#{} chance to {C:red}destroy{}',
-          'the {C:attention}Joker{} to the left and',
-          'grant {C:attention}+#3#{} hand size {C:inactive}(Max. {C:attention}#5#{C:inactive})',
+          {
+          'When a {C:attention}Joker{} is destroyed,',
+          'grants {C:attention}+#3#{} to',
+          '{C:attention}hand size{} {C:inactive}(Max. {C:attention}#5#{C:inactive})',
           '{C:inactive}(Currently {C:attention}+#4#{C:inactive}){}',
+          },
+          {
+          '{C:green}#1# in #2#{} chance to {C:red}destroy{} the {C:attention}Joker{}',
+          'to the left at end of round',
+          },
         },
       },
       -- 94. Walk of Fame
@@ -990,11 +996,13 @@ return {
           'When you discard exactly {C:attention}1{} card,',
           'create a random {C:attention}Consumable{}',
           '{C:inactive}(Must have room){}',
+          '{C:inactive,s:0.8}(Only one effect activates per round){}',
           },
           {
           'If your first hand of a round has only',
           '{C:attention}1{} card, create a random {C:attention}Joker{}',
           '{C:inactive}(Must have room){}',
+          '{C:inactive,s:0.8}(Only one effect activates per round){}',
           }
         },
       },
@@ -1118,7 +1126,7 @@ return {
         name = 'Keeper',
         text = {
           'Gains {X:mult,C:white}X#1#{} Mult and gives',
-          '{C:money}+$#2#{} for each destroyed {C:attention}Gold Card{}',
+          '{C:money}$#2#{} for each destroyed {C:attention}Gold Card{}',
           '{C:inactive}(Currently {X:mult,C:white}X#3#{C:inactive} Mult)'
         }
       },
@@ -1131,8 +1139,8 @@ return {
       j_Sculio_cheque = {
         name = 'Cheque',
         text = {
-          'All defeated Blinds give an additional',
-          '{C:money}$4{} (ignores Red Stake)'
+          'All defeated {C:attention}Blinds{} give',
+          'an additional {C:money}$4{}'
         }
       },
       -- 112. Shop Sign
@@ -1188,7 +1196,7 @@ return {
           'First {C:attention}3{} scored cards share',
           'the effect of a random',
           '{C:attention}Enhancement{}',
-          '{C:inactive}(Will copy: #1#){}'
+          '{C:inactive}(Copiyng: #1#){}'
         }
       },
       -- 117. Dissimulation
@@ -1205,8 +1213,8 @@ return {
         text = {
           '{X:mult,C:white}X#1#{} Mult',
           '{C:red}Destroys{} adjacent {C:attention}Jokers{}',
-          'and {C:red}self-destructs{} at the end of the',
-          '{C:attention}Ante{} if no {C:attention}Blind{} was skipped'
+          'and {C:red}self-destructs{} at the end',
+          'of the {C:attention}Ante{} if no {C:attention}Blind{} was skipped'
         }
       },
     },
