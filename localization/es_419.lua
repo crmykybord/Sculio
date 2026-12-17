@@ -914,9 +914,9 @@
       j_Sculio_top_10_joker = {
         name = 'top 10 joker!!!',
         text = {
-          'Si tu {C:attention}primera mano{} jugada',
-          'contiene un {C:attention}#1#{}, crea un',
-          'Comodín {V:1}#2#{} {C:inactive}(#3#/#4#)',
+          'La {C:attention}primera vez{} que anotes un',
+          '{C:attention}#1#{}, crea un Comodín',
+          '{V:1}#2#{} {C:inactive}(#3#/#4#)',
           '{C:inactive}(Debe haber espacio){}',
         },
       },
@@ -936,7 +936,8 @@
         text = {
           'Las {C:attention}cartas de figura{} siempre salen',
           'boca abajo y este comodín obtiene',
-          '{C:mult}+#1#{} Multi por carta de figura anotada',
+          '{C:mult}+#1#{} Multi por cada carta',
+          'boca abajo que anota',
           '{C:inactive}(Actualmente {C:mult}+#2#{C:inactive} Multi){}',
         },
       },
@@ -963,10 +964,16 @@
       j_Sculio_joker_hazard = {
         name = 'Comic Cínico',
         text = {
-          'Prob. de {C:green}#1# en #2#{} de {C:red}destruir{}',
-          'el {C:attention}Comodín{} de la izquierda y otorgar',
-          '{C:attention}+#3#{} al tamaño de mano {C:inactive}(Máx. {C:attention}#5#{}{C:inactive})',
+          {
+          'Cuando se destruye un {C:attention}Comodín{},',
+          'otorga {C:attention}+#3#{} al',
+          "{C:attention}tamaño de mano{} {C:inactive}(Máx. {C:attention}#5#{C:inactive})",
           '{C:inactive}(Actualmente {C:attention}+#4#{C:inactive}){}',
+          },
+          {
+          'Prob. de {C:green}#1# en #2#{} de {C:red}destruir{} al {C:attention}Comodín{}',
+          'de la izquierda al final de la ronda',
+          },
         },
       },
       -- 94. Walk of Fame
@@ -986,12 +993,14 @@
           'Si descartas exactamente {C:attention}1{} carta,',
           'crea un {C:attention}Consumible{} al azar',
           '{C:inactive}(Debe haber espacio){}',
+          '{C:inactive,s:0.8}(Solo se activa un efecto por ronda){}',
           },
           {
           'Si tu {C:attention}primera mano{} de la ronda',
           'tiene solo {C:attention}1{} carta, crea un',
           '{C:attention}Comodín{} al azar',
           '{C:inactive}(Debe haber espacio){}',
+          '{C:inactive,s:0.8}(Solo se activa un efecto por ronda){}',
           }
         },
       },
@@ -1115,7 +1124,7 @@
       j_Sculio_keeper = {
         name = 'Guardián',
         text = {
-          'Obtiene {X:mult,C:white}X#1#{} Multi y otorga {C:money}+$#2#{}',
+          'Obtiene {X:mult,C:white}X#1#{} Multi y otorga {C:money}$#2#{}',
           'al {C:red}destruir{} una {C:attention}Carta de Oro{}',
           '{C:inactive}(Actualmente {X:mult,C:white}X#3#{C:inactive} Multi)'
         }
