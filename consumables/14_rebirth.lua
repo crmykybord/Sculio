@@ -35,15 +35,19 @@ SMODS.Consumable {
     local hand = {}
     for _, c in ipairs(G.hand.cards) do hand[#hand + 1] = c end
 
-    local modifiers = {}
-    for i, source in ipairs(sources) do
-      local picked = Sculio.pick_modifier({
-        enhancement = (source.config.center_key ~= 'c_base') and source.config.center_key or nil,
-        seal = source.seal,
-        edition = source.edition and copy_table(source.edition) or nil,
-      }, 'sculio_reborn_m' .. i, 100 / 3)
-      if picked then modifiers[#modifiers + 1] = picked end
+    local pools = { enhancement = {}, seal = {}, edition = {} }
+    for _, source in ipairs(sources) do
+      if source.config.center_key ~= 'c_base' then
+        pools.enhancement[#pools.enhancement + 1] = source.config.center_key
+      end
+      if source.seal then pools.seal[#pools.seal + 1] = source.seal end
+      if source.edition then pools.edition[#pools.edition + 1] = copy_table(source.edition) end
     end
+    local kinds = {}
+    for _, kind in ipairs({ 'enhancement', 'seal', 'edition' }) do
+      if #pools[kind] > 0 then kinds[#kinds + 1] = kind end
+    end
+
     local targets = {}
     for _, c in ipairs(hand) do
       local selected = false
@@ -59,14 +63,36 @@ SMODS.Consumable {
     for i = 1, math.min(target_count, #targets) do chosen[#chosen + 1] = targets[i] end
 
     if not distorted then
-      for _, source in ipairs(sources) do SMODS.destroy_cards(source) end
+      local last_enhanced
+      for _, source in ipairs(sources) do
+        if source.config.center_key ~= 'c_base' then
+          last_enhanced = {
+            enhancement = source.config.center_key,
+            seal = source.seal,
+            edition = source.edition and copy_table(source.edition) or nil,
+          }
+        end
+        Sculio.remember_destroyed(source)
+        SMODS.destroy_cards(source)
+      end
+      if last_enhanced then G.GAME.Sculio_last_destroyed = last_enhanced end
       delay(0.4)
     end
-    if #modifiers == 0 then return end
+    if #kinds == 0 then return end
     Sculio.flip_highlighted(card, chosen, function()
       for i, target in ipairs(chosen) do
-        local picked = pseudorandom_element(modifiers, pseudoseed('sculio_reborn_target' .. i))
-        Sculio.apply_modifier(target, picked)
+        local got = false
+        for _, kind in ipairs(kinds) do
+          if pseudorandom(pseudoseed('sculio_reborn_' .. kind .. i)) < 0.4 then
+            local value = pseudorandom_element(pools[kind], pseudoseed('sculio_reborn_' .. kind .. '_pick' .. i))
+            if Sculio.apply_modifier(target, { kind = kind, value = value }) then got = true end
+          end
+        end
+        if not got then
+          local kind = pseudorandom_element(kinds, pseudoseed('sculio_reborn_force' .. i))
+          local value = pseudorandom_element(pools[kind], pseudoseed('sculio_reborn_force_' .. kind .. i))
+          Sculio.apply_modifier(target, { kind = kind, value = value })
+        end
       end
     end)
   end,
