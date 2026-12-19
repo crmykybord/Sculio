@@ -34,16 +34,16 @@ The mod requires the most recent version of [Steammodded](https://github.com/Ste
 <img width="400" height="51" alt="Vanilla@1x-1 0s-610px-81px-moshed-09-18-22-10-49-612" src="https://github.com/user-attachments/assets/bffe60ea-684d-4198-b4f2-7e6bcf1093a9" />
 </p>
 
- - 99+ Jokers
+ - 114+ Jokers
  - 4 Decks
  - 4 Vouchers
- - 8 Spectral Cards
+ - 9 Spectral Cards
  - 18 (Inverted) Tarot Cards
  - 8 Enhancements
- - 3 Seals
+ - 4 Seals
  - Reverse Tarot Booster Packs
  - 3 Tags
- - 8 Deck Skins
+ - 10 Deck Skins
  - CardSleeves Compatibility
  - All in Jest Compatibility
 
