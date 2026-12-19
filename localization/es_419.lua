@@ -1054,7 +1054,7 @@
         name = 'Cuprita',
         text = {
           'Obtiene {X:mult,C:white}X#1#{} Multi cada',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Corazones{} sacados',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:hearts}Corazones{} sacados',
           '{C:inactive}(Actualmente {X:mult,C:white}X#2#{}{C:inactive} Multi)'
         }
       },
@@ -1063,7 +1063,7 @@
         name = 'Estibina',
         text = {
           'Obtiene {C:chips}+#1#{} Fichas cada',
-          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:spades}Espadas{} sacadas',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:spades}Espadas{} sacadas',
           '{C:inactive}(Actualmente {C:chips}+#2#{} {C:inactive}Fichas)'
         }
       },
@@ -1072,7 +1072,7 @@
         name = 'Malaquita',
         text = {
           'Obtiene {C:mult}+#1#{} Multi cada',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Tréboles{} sacados',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:clubs}Tréboles{} sacados',
           '{C:inactive}(Actualmente {C:mult}+#2#{} {C:inactive}Multi)'
         }
       },
@@ -1080,8 +1080,8 @@
       j_Sculio_bismuth = {
         name = 'Bismuto',
         text = {
-          'Obtiene {C:money}+#1#{} de valor de venta',
-          'cada {C:attention}6 {C:inactive}(#2#/6){} {C:diamonds}Diamantes{} sacados'
+          'Otorga {C:money}$#1#{} cada',
+          '{C:attention}7 {C:inactive}(#2#/7){} {C:diamonds}Diamantes{} sacados'
         }
       },
       -- 105. Ambulance Chaser
@@ -1516,8 +1516,8 @@ Tag = {
         name = 'Quincunce',
         text = {
           'Otorga un {C:attention}Sello{} y una {C:dark_edition}Edición{}',
-          'a {C:attention}#1#{} cartas al azar',
-          'de tu mano; {C:red}destruye{} un {C:attention}Comodín{} al azar',
+          'a {C:attention}#1#{} cartas al azar de tu mano;',
+          'vuelve {C:attention}Eternos{} a todos tus {C:attention}Comodines{}',
         },
       },
       c_Sculio_antumbra = {

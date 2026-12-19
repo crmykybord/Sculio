@@ -101,18 +101,15 @@ return {
       -- 1. Schrödinger's Joker
       j_Sculio_schrodinger = { 
         name = 'Schrödinger\'s Joker',
-        text = {
-          '{C:green}#1# in #2#{} chance',
-          'for {X:mult,C:white}X#3#{} Mult'
-          },
+        text = { '{C:green}#1# in #2#{} chance for {X:mult,C:white}X#3#{} Mult', },
         },
       -- 2. Impossible Stairs
       j_Sculio_impossible_stairs = { 
         name = 'Impossible Stairs',
         text = {
           'This Joker gains between {C:mult}+#3#{}',
-          'and {C:mult}#2#{} Mult per hand played',
-          'Destroyed if Mult reaches {C:mult}+#4#{} Mult',
+          'and {C:mult}#2#{} Mult per hand played,',
+          '{C:red}destroyed{} if Mult reaches {C:mult}+#4#{} Mult',
           '{C:inactive}(Currently {C:mult}+#1#{}{C:inactive} Mult)'
           },
         },
@@ -155,10 +152,10 @@ return {
       j_Sculio_pop_star = {
         name = 'Pop Star',
         text = {
-          '{C:green}#1# in #2#{} chance',
-          'for {C:attention}each scored card{}',
-          'to gain a {C:attention}new{},',
-          '{C:attention}random enhancement{}'
+          '{C:green}#1# in #2#{} chance for',
+          'each {C:attention}scored card{}',
+          'to gain a {C:attention}random{}',
+          '{C:attention}enhancement{}'
         },
       },
       -- 8. Addiction
@@ -167,7 +164,7 @@ return {
         text = {
           'If you play your most played hand,',
           'each scored {C:attention}card{} permanently gains',
-          '{C:chips}chips{} equal to {C:attention}half of the number{}',
+          '{C:chips}+Chips{} equal to {C:attention}half of the number{}',
           '{C:attention}of times it has been played{}'
         },
       },      
@@ -177,7 +174,7 @@ return {
         text = {
           '{C:mult}+#2#{} Mult when a {C:attention}booster pack{} is opened',
           '{C:mult}#3#{} Mult when a {C:attention}booster pack{} is skipped',
-          'Destroyed if Mult reaches {C:mult}+#4#{} Mult',
+          '{C:red}consumed{} if Mult reaches {C:mult}+#4#{} Mult',
           '{C:inactive}(Currently {C:mult}+#1#{}{C:inactive} Mult)'
         },
       },
@@ -194,8 +191,8 @@ return {
       j_Sculio_handheld = {
         name = 'Handheld',
         text = {
-          'Grants the last obtained {C:attention}Enhancement{}',
-          'to the {C:attention}first scored card{}',
+          "Grants the last obtained",
+          '{C:attention}Enhancement{} to the {C:attention}first scored card{}',
           '{C:inactive}(Currently: #1#){}',
         },
       },
@@ -252,8 +249,7 @@ return {
         text = {
           'Prevents Death, {S:1.1,C:red,E:2}self destructs{}, and',
           'permanently gains {C:blue}+#1#{} hand if chips',
-          'scored are at least {C:attention}#2#%{} of requirement.',
-          'No effect if the Blind is defeated'
+          'scored are at least {C:attention}#2#%{} of requirement',
         },
       },
       -- 17. Mad Scientist
@@ -289,8 +285,8 @@ return {
       j_Sculio_frequent_flyer = {
         name = 'Frequent Flyer',
         text = {
-          'For every {C:money}$#4#{} {C:inactive}[$#5#]{} spent',
-          'in shop, earn {C:money}$#1#{}',
+          'For every {C:money}$#4#{} {C:inactive}[$#5#/$#4#]{}',
+          'spent in the shop, earn {C:money}$#1#{}',
           'and {C:mult}+#3# Mult{}',
           '{C:inactive}(Currently {C:mult}+#2#{}{C:inactive} Mult)'
         },
@@ -299,9 +295,9 @@ return {
       j_Sculio_sticky_keys = {
         name = 'Sticky Keys',
         text = {
-          'Sets {C:mult}Mult{} to {C:attention}X2{} times',
-          'the {C:attention}base chips{} of the',
-          '{C:attention}first played card{} at the start of each Ante',
+          'Sets {C:mult}Mult{} to {C:attention}X2{} times the',
+          '{C:chips}base chips{} of the {C:attention}first played{}',
+          '{C:attention}card{} at the start of each {C:attention}Ante{}',
           '{C:inactive}(Currently {C:mult}+#1#{}{C:inactive} Mult)',
         }
       }, 
@@ -318,8 +314,8 @@ return {
       j_Sculio_jokerium = {
         name = 'Jokerium',
         text = {
-          'Levels up {C:planet}all hands{}',
-          'when a {C:attention}Boss Blind{} is defeated',
+          'Levels up {C:planet}all hands{} when',
+          'a {C:attention}Boss Blind{} is defeated',
         },
       }, 
       -- 24. Effigy
@@ -405,7 +401,7 @@ return {
         name = 'Sensory Overload',
         text = {
           'Earn {C:money}$#1#{} for every',
-          '{C:attention}#2#{} {C:inactive}[#3#]{} times other',
+          '{C:attention}#2#{} {C:inactive}[#3#/#2#]{} times other',
           'Jokers are {C:attention}triggered{}'
         },
       }, 
@@ -496,7 +492,7 @@ return {
           'Cards drawn at the start of the',
           'round have a {C:green}#1# in #2#{} chance of',
           'granting {C:chips}+#3#{} Chips or {C:mult}+#4#{} Mult',
-          '{C:inactive}(Currently {C:chips}+#5#{}{C:inactive} Chips and {C:mult}+#6#{} Mult)'
+          '{C:inactive}(Currently {C:chips}+#5#{}{C:inactive} Chips and {C:mult}+#6#{} {C:inactive}Mult){}'
         },
       }, 
       -- 42. Red Dragon
@@ -939,8 +935,8 @@ return {
         name = 'Anonymity',
         text = {
           'Face cards are always drawn',
-          '{C:attention}face down{}; gains {C:mult}+#1#{} Mult',
-          'for each face-down card that scores',
+          '{C:attention}face down{}, gains {C:mult}+#1#{} Mult',
+          'for each face down card scored',
           '{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult){}',
         },
       },
@@ -1056,7 +1052,7 @@ return {
         name = 'Cuprite',
         text = {
           'Gains {X:mult,C:white}X#1#{} Mult every',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Hearts{} drawn',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:hearts}Hearts{} drawn',
           '{C:inactive}(Currently {X:mult,C:white}X#2#{}{C:inactive} Mult)'
         }
       },
@@ -1065,7 +1061,7 @@ return {
         name = 'Stibnite',
         text = {
           'Gains {C:chips}+#1#{} Chips every',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:spades}Spades{} drawn',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:spades}Spades{} drawn',
           '{C:inactive}(Currently {C:chips}+#2#{} {C:inactive}Chips)'
         }
       },
@@ -1074,7 +1070,7 @@ return {
         name = 'Malachite',
         text = {
           'Gains {C:mult}+#1#{} Mult every',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Clubs{} drawn',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:clubs}Clubs{} drawn',
           '{C:inactive}(Currently {C:mult}+#2#{} {C:inactive}Mult)'
         }
       },
@@ -1082,16 +1078,17 @@ return {
       j_Sculio_bismuth = {
         name = 'Bismuth',
         text = {
-          'Gains {C:money}+#1#{} sell value',
-          'every {C:attention}6 {C:inactive}(#2#/6){} {C:diamonds}Diamonds{} drawn'
+          'Grants {C:money}$#1#{} every',
+          '{C:attention}7 {C:inactive}(#2#/7){} {C:diamonds}Diamonds{} drawn'
         }
       },
       -- 105. Ambulance Chaser
       j_Sculio_ambulance_chaser = {
         name = 'Ambulance Chaser',
         text = {
-          'Create a random {C:tarot}Tarot{} for every',
-          'hand played that doesn\'t win a blind',
+          'Create a random {C:tarot}Tarot{} for',
+          'every hand played that doesn\'t',
+          "win the {C:attention}Blind{}",
           '{C:inactive}(Must have room)'
         }
       },
@@ -1099,9 +1096,9 @@ return {
       j_Sculio_roll_call = {
         name = 'Roll Call',
         text = {
-          '{C:mult}+#1#{} Mult if your hand contains',
-          'a {C:attention}rank{} you haven\'t played',
-          'this Ante',
+          '{C:mult}+#1#{} Mult if your hand',
+          'contains a {C:attention}rank{} you',
+          'haven\'t played this Ante',
           '{C:inactive,s:0.7}(Ranks played:){}',
           "{C:inactive,s:0.7}#2#{}",
         }
@@ -1116,17 +1113,17 @@ return {
         name = 'Anti-Piracy',
         text = {
           '{C:green}#1# in #2#{} chance to steal a',
-          '{C:attention}Consumable{} or {C:attention}Joker{}',
-          'when entering or rerolling the Shop',
-          '{C:inactive}(Ignores $0-cost cards)'
+          '{C:attention}Consumable{} or {C:attention}Joker{} when',
+          'entering or {C:green}rerolling{} the {C:money}Shop{}',
+          '{C:inactive}(Ignores $0-cost cards){}'
         }
       },
       -- 109. Keeper
       j_Sculio_keeper = {
         name = 'Keeper',
         text = {
-          'Gains {X:mult,C:white}X#1#{} Mult and gives',
-          '{C:money}$#2#{} for each destroyed {C:attention}Gold Card{}',
+          'Gains {X:mult,C:white}X#1#{} Mult and gives {C:money}$#2#{}',
+          'for each destroyed {C:attention}Gold Card{}',
           '{C:inactive}(Currently {X:mult,C:white}X#3#{C:inactive} Mult)'
         }
       },
@@ -1139,7 +1136,7 @@ return {
       j_Sculio_cheque = {
         name = 'Cheque',
         text = {
-          'All defeated {C:attention}Blinds{} give',
+          'Defeated {C:attention}Blinds{} give',
           'an additional {C:money}$4{}'
         }
       },
@@ -1186,16 +1183,16 @@ return {
         text = {
           '{C:mult}+#1#{} Mult for',
           'each {C:blue}hand{} remaining',
-          '{C:inactive}(Currently {C:mult}+#2#{} Mult)'
+          '{C:inactive}(Currently{} {C:mult}+#2#{} {C:inactive}Mult){}'
         }
       },
       -- 116. Fake ID
       j_Sculio_fake_id = {
         name = 'Fake ID',
         text = {
-          'First {C:attention}3{} scored cards share',
-          'the effect of a random',
-          '{C:attention}Enhancement{}',
+          'First {C:attention}3{} scored',
+          'cards share the effect of',
+          'a random {C:attention}Enhancement{}',
           '{C:inactive}(Copiyng: #1#){}'
         }
       },
@@ -1519,8 +1516,8 @@ return {
         text = {
           'Add a random {C:attention}Seal{} and',
           '{C:dark_edition}Edition{} to {C:attention}#1#{} random',
-          'cards in your hand, then destroy',
-          'a random {C:attention}Joker{}',
+          'cards in your hand; makes all your',
+          '{C:attention}Jokers{} {C:attention}Eternal{}',
         },
       },
       c_Sculio_antumbra = {
