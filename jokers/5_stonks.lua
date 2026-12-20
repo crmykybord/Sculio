@@ -1,7 +1,7 @@
 SMODS.Joker {
   key = 'stonks',
   attributes = { 'mult', 'scaling' },
-  config = { extra = { mult = 0 } },
+  config = { extra = { mult = 0, pending = 0 } },
   unlocked = true,
   discovered = false,
   rarity = 2, -- Uncommon
@@ -26,8 +26,14 @@ SMODS.Joker {
         interest = (G.GAME.interest_amount or 0)
           * math.min(math.floor(G.GAME.dollars / 5), (G.GAME.interest_cap or 0) / 5)
       end
-      if interest > 0 then
-        card.ability.extra.mult = card.ability.extra.mult + interest
+      card.ability.extra.pending = interest > 0 and interest or 0
+    end
+
+    if context.starting_shop and not context.blueprint then
+      local pending = card.ability.extra.pending or 0
+      if pending > 0 then
+        card.ability.extra.pending = 0
+        card.ability.extra.mult = card.ability.extra.mult + pending
         return { message = localize('k_upgrade_ex') }
       end
     end

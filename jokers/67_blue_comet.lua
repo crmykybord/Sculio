@@ -27,12 +27,7 @@ SMODS.Joker {
       end
       if not best then return nil end
 
-      update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
-        { handname = localize(best, 'poker_hands'), chips = G.GAME.hands[best].chips,
-          mult = G.GAME.hands[best].mult, level = G.GAME.hands[best].level })
-      level_up_hand(eff_card, best, false, card.ability.extra.levels)
-      update_hand_text({ sound = 'button', volume = 0.7, pitch = 1.1, delay = 0 },
-        { mult = 0, chips = 0, handname = '', level = '' })
+      Sculio.queue_hand_level_animation(eff_card, best, card.ability.extra.levels, false)
       return nil
     end
   end

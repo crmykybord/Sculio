@@ -84,6 +84,16 @@ function Sculio.undebuff_list(list)
   end
 end
 
+-- Remember the modifiers of the last destroyed playing card (Atoned/Reborn)
+function Sculio.remember_destroyed(card)
+  if type(card) ~= 'table' or not card.base then return end
+  G.GAME.Sculio_last_destroyed = {
+    enhancement = (card.config.center_key ~= 'c_base') and card.config.center_key or nil,
+    seal = card.seal,
+    edition = card.edition and copy_table(card.edition) or nil,
+  }
+end
+
 function Sculio:calculate(context)
   Sculio.maybe_apply_xchips_texts()
 
@@ -125,13 +135,7 @@ function Sculio:calculate(context)
   -- The Atoned / Reborn: remember modifiers of the last destroyed card
   if context.remove_playing_cards and context.removed then
     for _, c in ipairs(context.removed) do
-      if type(c) == 'table' and c.base then
-        G.GAME.Sculio_last_destroyed = {
-          enhancement = (c.config.center_key ~= 'c_base') and c.config.center_key or nil,
-          seal = c.seal,
-          edition = c.edition and copy_table(c.edition) or nil,
-        }
-      end
+      Sculio.remember_destroyed(c)
     end
   end
 
@@ -541,6 +545,100 @@ function Sculio.hand_selection_state()
     or G.STATE == G.STATES.SPECTRAL_PACK
     or G.STATE == G.STATES.PLANET_PACK
     or G.STATE == G.STATES.SMODS_BOOSTER_OPENED
+end
+
+-- Shared hand-level animation so Jokerium and Blue Comet play in Joker order.
+-- hand_key nil upgrades every hand; show_message adds the generic upgrade text.
+function Sculio.queue_hand_level_animation(eff_card, hand_key, levels, show_message)
+  if show_message then
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        card_eval_status_text(eff_card, 'extra', nil, nil, nil,
+          { message = localize('k_upgrade_ex'), colour = G.C.FILTER })
+        return true
+      end
+    }))
+  end
+  G.E_MANAGER:add_event(Event({
+    trigger = 'after',
+    func = function()
+      if hand_key then
+        update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
+          { handname = localize(hand_key, 'poker_hands'), chips = G.GAME.hands[hand_key].chips,
+            mult = G.GAME.hands[hand_key].mult, level = G.GAME.hands[hand_key].level })
+      else
+        update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
+          { handname = localize('k_all_hands'), chips = '...', mult = '...', level = '' })
+      end
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.2,
+        func = function()
+          play_sound('tarot1')
+          eff_card:juice_up(0.8, 0.5)
+          G.TAROT_INTERRUPT_PULSE = true
+          return true
+        end
+      }))
+      update_hand_text({ delay = 0 }, { mult = '+', StatusText = true })
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.9,
+        func = function()
+          play_sound('tarot1')
+          eff_card:juice_up(0.8, 0.5)
+          return true
+        end
+      }))
+      update_hand_text({ delay = 0 }, { chips = '+', StatusText = true })
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.3,
+        func = function()
+          play_sound('tarot1')
+          eff_card:juice_up(0.8, 0.5)
+          G.TAROT_INTERRUPT_PULSE = nil
+          return true
+        end
+      }))
+      update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.9, delay = 0 }, { level = '+' .. levels })
+      delay(1.3)
+      if hand_key then
+        level_up_hand(eff_card, hand_key, true, levels)
+      else
+        for k in pairs(G.GAME.hands) do
+          level_up_hand(eff_card, k, true, levels)
+        end
+      end
+      update_hand_text({ sound = 'button', volume = 0.7, pitch = 1.1, delay = 0 },
+        { mult = 0, chips = 0, handname = '', level = '' })
+      return true
+    end
+  }))
+end
+
+-- Draw a card for a mineral Joker: versatile cards count for every suit,
+-- suitless and debuffed cards are ignored.
+function Sculio.is_mineral_suit(card, suit)
+  if card.debuff or SMODS.has_no_suit(card) then return false end
+  return SMODS.has_any_suit(card) or (card:is_suit(suit) and true or false)
+end
+
+function Sculio.mineral_drawn(card, context, suit)
+  local drawn_cards = context.hand_drawn or context.other_drawn
+  if not drawn_cards or context.blueprint then return 0 end
+  local drawn = 0
+  for _, c in ipairs(drawn_cards) do
+    if Sculio.is_mineral_suit(c, suit) then drawn = drawn + 1 end
+  end
+  if drawn == 0 then return 0 end
+  local extra = card.ability.extra
+  extra.count = (extra.count or 0) + drawn
+  local triggers = math.floor(extra.count / extra.threshold)
+  if triggers > 0 then
+    extra.count = extra.count - triggers * extra.threshold
+  end
+  return triggers
 end
 
 function Sculio.flip_highlighted(card, cards, apply_fn)

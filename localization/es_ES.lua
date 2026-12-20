@@ -914,9 +914,9 @@
       j_Sculio_top_10_joker = {
         name = 'top 10 joker!!!',
         text = {
-          'Si tu {C:attention}primera mano{} jugada',
-          'contiene un {C:attention}#1#{}, crea un',
-          'Comodín {V:1}#2#{} {C:inactive}(#3#/#4#)',
+          'La {C:attention}primera vez{} que anotes un',
+          '{C:attention}#1#{}, crea un Comodín',
+          '{V:1}#2#{} {C:inactive}(#3#/#4#)',
           '{C:inactive}(Debe haber espacio){}',
         },
       },
@@ -936,7 +936,8 @@
         text = {
           'Las {C:attention}cartas de figura{} siempre salen',
           'boca abajo y este comodín obtiene',
-          '{C:mult}+#1#{} Multi por carta de figura anotada',
+          '{C:mult}+#1#{} Multi por cada carta',
+          'boca abajo que anota',
           '{C:inactive}(Actualmente {C:mult}+#2#{C:inactive} Multi){}',
         },
       },
@@ -963,10 +964,16 @@
       j_Sculio_joker_hazard = {
         name = 'Comic Cínico',
         text = {
-          'Prob. de {C:green}#1# en #2#{} de {C:red}destruir{}',
-          'el {C:attention}Comodín{} de la izquierda y otorgar',
-          '{C:attention}+#3#{} al tamaño de mano {C:inactive}(Máx. {C:attention}#5#{}{C:inactive})',
+          {
+          'Cuando se destruye un {C:attention}Comodín{},',
+          'otorga {C:attention}+#3#{} al',
+          "{C:attention}tamaño de mano{} {C:inactive}(Máx. {C:attention}#5#{C:inactive})",
           '{C:inactive}(Actualmente {C:attention}+#4#{C:inactive}){}',
+          },
+          {
+          'Prob. de {C:green}#1# en #2#{} de {C:red}destruir{} al {C:attention}Comodín{}',
+          'de la izquierda al final de la ronda',
+          },
         },
       },
       -- 94. Walk of Fame
@@ -986,12 +993,14 @@
           'Si descartas exactamente {C:attention}1{} carta,',
           'crea un {C:attention}Consumible{} al azar',
           '{C:inactive}(Debe haber espacio){}',
+          '{C:inactive,s:0.8}(Solo se activa un efecto por ronda){}',
           },
           {
           'Si tu {C:attention}primera mano{} de la ronda',
           'tiene solo {C:attention}1{} carta, crea un',
           '{C:attention}Comodín{} al azar',
           '{C:inactive}(Debe haber espacio){}',
+          '{C:inactive,s:0.8}(Solo se activa un efecto por ronda){}',
           }
         },
       },
@@ -1045,7 +1054,7 @@
         name = 'Cuprita',
         text = {
           'Obtiene {X:mult,C:white}X#1#{} Multi cada',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:hearts}Corazones{} sacados',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:hearts}Corazones{} sacados',
           '{C:inactive}(Actualmente {X:mult,C:white}X#2#{}{C:inactive} Multi)'
         }
       },
@@ -1054,7 +1063,7 @@
         name = 'Estibina',
         text = {
           'Obtiene {C:chips}+#1#{} Fichas cada',
-          'cada {C:attention}6 {C:inactive}(#3#/6){} {C:spades}Espadas{} sacadas',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:spades}Espadas{} sacadas',
           '{C:inactive}(Actualmente {C:chips}+#2#{} {C:inactive}Fichas)'
         }
       },
@@ -1063,7 +1072,7 @@
         name = 'Malaquita',
         text = {
           'Obtiene {C:mult}+#1#{} Multi cada',
-          '{C:attention}6 {C:inactive}(#3#/6){} {C:clubs}Tréboles{} sacados',
+          '{C:attention}7 {C:inactive}(#3#/7){} {C:clubs}Tréboles{} sacados',
           '{C:inactive}(Actualmente {C:mult}+#2#{} {C:inactive}Multi)'
         }
       },
@@ -1071,8 +1080,8 @@
       j_Sculio_bismuth = {
         name = 'Bismuto',
         text = {
-          'Obtiene {C:money}+#1#{} de valor de venta',
-          'cada {C:attention}6 {C:inactive}(#2#/6){} {C:diamonds}Diamantes{} sacados'
+          'Otorga {C:money}$#1#{} cada',
+          '{C:attention}7 {C:inactive}(#2#/7){} {C:diamonds}Diamantes{} sacados'
         }
       },
       -- 105. Ambulance Chaser
@@ -1115,7 +1124,7 @@
       j_Sculio_keeper = {
         name = 'Guardián',
         text = {
-          'Obtiene {X:mult,C:white}X#1#{} Multi y otorga {C:money}+$#2#{}',
+          'Obtiene {X:mult,C:white}X#1#{} Multi y otorga {C:money}$#2#{}',
           'al {C:red}destruir{} una {C:attention}Carta de Oro{}',
           '{C:inactive}(Actualmente {X:mult,C:white}X#3#{C:inactive} Multi)'
         }
@@ -1507,8 +1516,8 @@ Tag = {
         name = 'Quincunce',
         text = {
           'Otorga un {C:attention}Sello{} y una {C:dark_edition}Edición{}',
-          'a {C:attention}#1#{} cartas al azar',
-          'de tu mano; {C:red}destruye{} un {C:attention}Comodín{} al azar',
+          'a {C:attention}#1#{} cartas al azar de tu mano;',
+          'vuelve {C:attention}Eternos{} a todos tus {C:attention}Comodines{}',
         },
       },
       c_Sculio_antumbra = {

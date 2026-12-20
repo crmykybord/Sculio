@@ -46,17 +46,12 @@ SMODS.Joker {
   calculate = function(self, card, context)
     if context.blueprint then return end
 
-    if context.hand_drawn and context.first_hand_drawn then
-      local eval = function() return G.GAME.current_round.hands_played == 0 end
-      juice_card_until(card, eval, true)
-    end
-
-    if not context.after or not context.full_hand then return end
+    if not context.after or not context.scoring_hand then return end
 
     local extra = card.ability.extra
     local step, rank, negative, rarity = self:rung(card)
     local found = false
-    for _, played in ipairs(context.full_hand) do
+    for _, played in ipairs(context.scoring_hand) do
       if not SMODS.has_no_rank(played) and played.base.value == rank then
         found = true
         break

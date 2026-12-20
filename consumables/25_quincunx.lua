@@ -1,6 +1,6 @@
--- Quincunx: rolls ONE random seal and ONE random edition, slaps both on up to
--- two blank cards in hand (vanilla-style randomness: you do not choose), then
--- destroys a random Joker. Eternals are immune (vanilla Hex convention).
+-- Quincunx: rolls ONE random seal and ONE random edition on up to two blank
+-- cards in hand (you do not choose), then makes every Joker Eternal except
+-- Perishable ones.
 SMODS.Spectral {
   key = 'quincunx',
   atlas = 'Sculio_Consumables',
@@ -11,9 +11,16 @@ SMODS.Spectral {
     return { vars = { card.ability.extra.cards } }
   end,
   can_use = function(self, card)
-    return Sculio.hand_selection_state()
-      and G.hand and #Sculio.blank_in_hand() > 0
-      and #Sculio.destroyable_jokers() > 0
+    if not (Sculio.hand_selection_state() and G.hand and #Sculio.blank_in_hand() > 0) then
+      return false
+    end
+    for _, joker in ipairs((G.jokers and G.jokers.cards) or {}) do
+      if not joker.REMOVED and joker.config.center.eternal_compat
+          and not joker.ability.perishable and not joker.ability.eternal then
+        return true
+      end
+    end
+    return false
   end,
   use = function(self, card, area, copier)
     -- Shallow copy: copy_table() deep-copies Cards and recurses forever on card.area cycles
@@ -34,13 +41,10 @@ SMODS.Spectral {
       end
     end)
 
-    local jokers = Sculio.destroyable_jokers()
-    local victim = pseudorandom_element(jokers, 'sculio_quincunx_joker')
-    if victim then
-      G.E_MANAGER:add_event(Event({ trigger = 'after', delay = 0.5, func = function()
-        if not victim.REMOVED then Sculio.destroy_joker(victim) end
-        return true
-      end }))
+    for _, joker in ipairs((G.jokers and G.jokers.cards) or {}) do
+      if not joker.REMOVED and joker.config.center.eternal_compat and not joker.ability.perishable then
+        joker:set_eternal(true)
+      end
     end
   end,
 }

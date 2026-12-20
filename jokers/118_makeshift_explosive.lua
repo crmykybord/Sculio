@@ -1,3 +1,12 @@
+local function next_beep_delay(interval)
+  return interval + math.random() * math.min(0.1, interval * 0.25)
+end
+
+local function reset_beep(extra)
+  extra.beep_timer = G.TIMERS.REAL
+  extra.beep_delay = nil
+end
+
 SMODS.Joker {
   key = 'makeshift_explosive',
   attributes = { 'xmult', 'destroy_joker' },
@@ -5,7 +14,7 @@ SMODS.Joker {
   blueprint_compat = false,
   perishable_compat = false,
   rental_compat = true,
-  config = { extra = { x_mult = 4, beep_timer = 0, phase = nil, armed = true } },
+  config = { extra = { x_mult = 4, beep_timer = 0, beep_delay = nil, phase = nil, armed = true } },
   unlocked = true,
   discovered = false,
   rarity = 2, -- Uncommon
@@ -29,8 +38,15 @@ SMODS.Joker {
     local beep_interval = phase == 3 and 0.25 or phase == 2 and 0.5 or 0.7
 
     local now = G.TIMERS.REAL
-    if now - (extra.beep_timer or now) >= beep_interval then
+    if not extra.beep_timer or extra.beep_timer <= 0 then
       extra.beep_timer = now
+      extra.beep_delay = next_beep_delay(beep_interval)
+      return
+    end
+    extra.beep_delay = extra.beep_delay or next_beep_delay(beep_interval)
+    if now - extra.beep_timer >= extra.beep_delay then
+      extra.beep_timer = now
+      extra.beep_delay = next_beep_delay(beep_interval)
       play_sound('Sculio_Beep')
       local round = math.max(0, G.GAME.round or 0)
       local shake = 0.1 + math.min(round * 0.002, 0.06)
@@ -40,25 +56,25 @@ SMODS.Joker {
   calculate = function(self, card, context)
     if context.skip_blind and not context.blueprint and card.ability.extra.armed ~= false then
       card.ability.extra.armed = false
-      card.ability.extra.beep_timer = G.TIMERS.REAL
+      reset_beep(card.ability.extra)
       card.ability.extra.phase = nil
       return { message = localize('k_Sculio_makeshift_explosive_disarmed'), colour = G.C.BLUE, card = card }
     end
     if context.ante_change and not context.blueprint and card.ability.extra.armed == false then
       card.ability.extra.armed = true
-      card.ability.extra.beep_timer = G.TIMERS.REAL
+      reset_beep(card.ability.extra)
       card.ability.extra.phase = 1
       return { message = localize('k_Sculio_makeshift_explosive_armed'), colour = G.C.RED, card = card }
     end
     if context.ante_change and not context.blueprint then
       card.ability.extra.phase = 1
-      card.ability.extra.beep_timer = G.TIMERS.REAL
+      reset_beep(card.ability.extra)
     end
     if context.setting_blind and not context.blueprint then
       local phase = context.blind and context.blind.boss and 3 or 2
       if phase > (card.ability.extra.phase or 1) then
         card.ability.extra.phase = phase
-        card.ability.extra.beep_timer = G.TIMERS.REAL
+        reset_beep(card.ability.extra)
       end
     end
     if context.joker_main then
