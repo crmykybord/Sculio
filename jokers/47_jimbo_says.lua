@@ -32,7 +32,7 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 9, y = 4 },
   pixel_size = { w = 69, h = 92 },
-  cost = 8,
+  cost = 7,
   loc_vars = function(self, info_queue, card)
     local current_suit = card.ability.extra.suit
     local suit_obj = SMODS.Suits and SMODS.Suits[current_suit]
