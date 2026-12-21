@@ -96,6 +96,14 @@ return {
           'you own',
         },
       },
+      sculio_black_seal = {
+        name = 'Black Seal',
+        text = {
+          'Scores as if played',
+          'while held in hand',
+          'Debuffed for that hand if played',
+        },
+      },
     },
     Joker = {
       -- 1. Schrödinger's Joker
@@ -1562,6 +1570,14 @@ return {
           'card in your hand',
         },
       },
+      c_Sculio_resonance = {
+        name = 'Resonance',
+        text = {
+          'Add a {C:attention}Black Seal{}',
+          'to {C:attention}1{} selected',
+          'card in your hand',
+        },
+      },
     },
     inverted_tarot_sculio = {
       c_Sculio_sane = {
@@ -1855,6 +1871,7 @@ return {
       sculio_inverted_seal = 'Inverted Seal',
       sculio_seeking_seal = 'Seeking Seal',
       sculio_orange_seal = 'Orange Seal',
+      sculio_black_seal = 'Black Seal',
     },
   },
 }
