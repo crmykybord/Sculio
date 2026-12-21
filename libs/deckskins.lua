@@ -7,6 +7,8 @@ local COLLABS = {
   { key = 'faith', name = 'FAITH', suit = 'Diamonds' },
   { key = 'endacopia', name = 'Endacopia', suit = 'Hearts' },
   { key = 'helldivers', name = 'Helldivers', suit = 'Spades' },
+  { key = 'kaiju', name = 'Kaiju', suit = 'Clubs' },
+  { key = 'ultra', name = 'ULTRAKILL', suit = 'Diamonds' },
 }
 
 local FACE_RANKS = { 'Jack', 'Queen', 'King' }
