@@ -94,6 +94,14 @@
           "adicional en la tienda",
         },
       },
+      sculio_black_seal = {
+        name = 'Sello Negro',
+        text = {
+          'En mano, se anota como si se jugara',
+          'con todos sus efectos',
+          'Si se juega, se debilita durante esa jugada',
+        },
+      },
     },
     Joker = {
       -- 1. SchrÃ¶dinger's Joker
@@ -1560,6 +1568,13 @@ Tag = {
           'a {C:attention}1{} carta seleccionada',
         },
       },
+      c_Sculio_resonance = {
+        name = 'Resonancia',
+        text = {
+          'Agrega un {C:attention}Sello Negro{}',
+          'a {C:attention}1{} carta seleccionada',
+        },
+      },
     },
     inverted_tarot_sculio = {
       c_Sculio_sane = {
@@ -1851,6 +1866,7 @@ Tag = {
       sculio_inverted_seal = 'Sello Invertido',
       sculio_seeking_seal = 'Sello Buscador',
       sculio_orange_seal = 'Sello Naranja',
+      sculio_black_seal = 'Sello Negro',
     },
   },
 }
