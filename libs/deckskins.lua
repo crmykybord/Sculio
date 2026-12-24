@@ -1,13 +1,13 @@
 local COLLABS = {
   { key = 'dhmis', name = 'DHMIS', suit = 'Hearts' },
-  { key = 'daft_punk', name = 'Daft Punk', suit = 'Spades' },
-  { key = 'peak', name = 'Peak', suit = 'Clubs' },
-  { key = 'new_vegas', name = 'Fallout New Vegas', suit = 'Spades' },
   { key = 'new_vegas_2', name = 'Fallout New Vegas', suit = 'Hearts' },
-  { key = 'faith', name = 'FAITH', suit = 'Diamonds' },
   { key = 'endacopia', name = 'Endacopia', suit = 'Hearts' },
   { key = 'helldivers', name = 'Helldivers', suit = 'Spades' },
+  { key = 'new_vegas', name = 'Fallout New Vegas', suit = 'Spades' },
+  { key = 'daft_punk', name = 'Daft Punk', suit = 'Spades' },
+  { key = 'peak', name = 'Peak', suit = 'Clubs' },
   { key = 'kaiju', name = 'Kaiju', suit = 'Clubs' },
+  { key = 'faith', name = 'FAITH', suit = 'Diamonds' },
   { key = 'ultra', name = 'ULTRAKILL', suit = 'Diamonds' },
 }
 
