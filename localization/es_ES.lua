@@ -7,8 +7,8 @@
           'Un Mod Vanilla que busca agregar',
           'contenido nuevo a Balatro que se sienta',
           'como el original',
-          '108 Comodines, 18 Tarots Invertidos, 7 Mejoras,',
-          "1 sello y 4 Barajas",
+          '115 Comodines, 18 Tarots Invertidos, 8 Mejoras,',
+          "4 Sellos y 4 Barajas",
           ' ',
           '{C:attention}Créditos:{}',
           '{C:money}crmykybord{}: Dibujo y Diseño',
@@ -104,9 +104,9 @@
       },
     },
     Joker = {
-      -- 1. SchrÃ¶dinger's Joker
+      -- 1. Schrödinger's Joker
       j_Sculio_schrodinger = { 
-        name = '{s:0.8}ComodÃ­n de SchrÃ¶dinger{}',
+        name = '{s:0.8}Comodín de Schrödinger{}',
         text = {
           'Prob. de {C:green}#1# en #2#{} de',
           'otorgar {X:mult,C:white}X#3#{} Multi'
@@ -116,7 +116,7 @@
       j_Sculio_impossible_stairs = { 
         name = 'Escaleras Imposibles',
         text = {
-          'Este comodÃ­n gana entre {C:mult}+#3#{}',
+          'Este comodín gana entre {C:mult}+#3#{}',
           'y {C:mult}#2#{} Multi por mano jugada.',
           'Se {C:red}destruye{} si el Multi llega a {C:mult}+#4#{}',
           '{C:inactive}(Actualmente {C:mult}+#1#{}{C:inactive} Multi)'
@@ -1838,6 +1838,8 @@ Tag = {
       k_Sculio_ecg_discard = '+1 Descarte',
       k_Sculio_kfc_stole = 'Robó $#1#',
       k_Sculio_stolen = '¡Robado!',
+      k_Sculio_compatible = 'Compatible',
+      k_Sculio_incompatible = 'Incompatible',
       k_Sculio_none = 'Nada',
       k_Sculio_profane_drain = 'Dranada',
       k_Sculio_plus_inverted = '+1 Tarot Invertido',
