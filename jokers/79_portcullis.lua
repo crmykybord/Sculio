@@ -12,6 +12,7 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 1, y = 8 },
   cost = 5,
+  enhancement_gate = 'm_Sculio_phalanx',
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_phalanx
   end,
@@ -20,8 +21,5 @@ SMODS.Joker {
         and context.other_card and SMODS.has_enhancement(context.other_card, 'm_Sculio_phalanx') then
       return { message = localize('k_again_ex'), repetitions = 1, card = card, }
     end
-  end,
-  in_pool = function(self)
-    return Sculio.count_enhanced('m_Sculio_phalanx') > 0
   end,
 }
