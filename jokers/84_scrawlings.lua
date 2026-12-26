@@ -12,6 +12,7 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 6, y = 8 },
   cost = 5,
+  enhancement_gate = 'm_Sculio_experimental',
   loc_vars = function(self, info_queue, card)
     local n, d = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'scrawlings')
     return { vars = { n, d } }
@@ -29,8 +30,5 @@ SMODS.Joker {
         end
       }))
     end
-  end,
-  in_pool = function(self)
-    return Sculio.count_enhanced('m_Sculio_experimental') > 0
   end,
 }

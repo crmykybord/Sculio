@@ -12,6 +12,7 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 2, y = 8 },
   cost = 4,
+  enhancement_gate = 'm_Sculio_wandering',
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_Sculio_wandering
     return { vars = { card.ability.extra.dollars } }
@@ -21,8 +22,5 @@ SMODS.Joker {
         and SMODS.has_enhancement(context.other_card, 'm_Sculio_wandering') then
       return { dollars = card.ability.extra.dollars, card = card }
     end
-  end,
-  in_pool = function(self)
-    return Sculio.count_enhanced('m_Sculio_wandering') > 0
   end,
 }

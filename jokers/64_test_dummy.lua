@@ -12,6 +12,7 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 5, y = 6 },
   cost = 6,
+  enhancement_gate = 'm_glass',
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_glass
     return { vars = { card.ability.extra.x_chips_gain, card.ability.extra.x_chips } }
@@ -33,8 +34,5 @@ SMODS.Joker {
     if context.joker_main and card.ability.extra.x_chips > 1 then
       return { x_chips = card.ability.extra.x_chips }
     end
-  end,
-  in_pool = function(self)
-    return Sculio.count_enhanced('m_glass') > 0
   end,
 }

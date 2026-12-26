@@ -6,8 +6,8 @@ return {
         text = {
           'A vanilla-esque mod that aims to add',
           'new and faithful content to Balatro',
-          '108 Jokers, 18 Inverted Tarots, 7 Enhancements',
-          "1 Seal and 4 Decks",
+          '115 Jokers, 18 Inverted Tarots, 8 Enhancements',
+          "4 Seals and 4 Decks",
           ' ',
           '{C:attention}Credits:{}',
           '{C:money}crmykybord{}: Sprite Artist',

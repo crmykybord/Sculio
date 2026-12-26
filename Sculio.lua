@@ -54,7 +54,6 @@ local skip_files = {
   -- Jokers without an effect
   ['107_psychosis.lua'] = true,
   ['110_sugary_cereal.lua'] = true,
-  ['114_petrified_clover.lua'] = true,
 }
 
 load_dir('jokers', skip_files)

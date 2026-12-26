@@ -12,9 +12,7 @@ SMODS.Joker {
   atlas = 'Sculio',
   pos = { x = 9, y = 7 },
   cost = 7,
-  in_pool = function(self, args)
-    return Sculio.count_enhanced('m_steel') > 0
-  end,
+  enhancement_gate = 'm_steel',
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_steel
     return { vars = { card.ability.extra.repetitions } }

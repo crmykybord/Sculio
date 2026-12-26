@@ -9,9 +9,6 @@ SMODS.Joker {
   pos = { x = 0, y = 3 },
   cost = 6,
   enhancement_gate = 'm_stone',
-  in_pool = function(self)
-    return Sculio.count_enhanced('m_stone') > 0
-  end,
   eternal_compat = true,
   blueprint_compat = true,
   perishable_compat = true,
